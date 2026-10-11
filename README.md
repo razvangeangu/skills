@@ -1,7 +1,7 @@
 # skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Skill count](https://img.shields.io/badge/skills-19-blue)
+![Skill count](https://img.shields.io/badge/skills-20-blue)
 [![Lint](https://github.com/razvangeangu/skills/actions/workflows/lint.yml/badge.svg)](https://github.com/razvangeangu/skills/actions/workflows/lint.yml)
 
 A personal, portable library of agent skills — conventions and workflows worth
@@ -63,6 +63,7 @@ and unconditional on purpose.
 | [`expo-i18n`](skills/expo-i18n) | react-i18next conventions for translatable copy |
 | [`expo-shadcn-design-system`](skills/expo-shadcn-design-system) | Porting shadcn/ui components to React Native |
 | [`expo-mobile-distribution`](skills/expo-mobile-distribution) | EAS build + Fastlane/eas submit → TestFlight/Play |
+| [`suno`](skills/suno) | Paste-ready Suno Custom Mode pack: lyrics, style ≤1000, exclude, vocal/sliders |
 
 ### Website design pack
 
