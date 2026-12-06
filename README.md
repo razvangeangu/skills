@@ -1,7 +1,7 @@
 # skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Skill count](https://img.shields.io/badge/skills-15-blue)
+![Skill count](https://img.shields.io/badge/skills-19-blue)
 [![Lint](https://github.com/razvangeangu/skills/actions/workflows/lint.yml/badge.svg)](https://github.com/razvangeangu/skills/actions/workflows/lint.yml)
 
 A personal, portable library of agent skills — conventions and workflows worth
@@ -48,6 +48,10 @@ and unconditional on purpose.
 | [`copy-style`](skills/copy-style) | No Oxford comma, no em dash, in user-facing copy |
 | [`no-code-comments`](skills/no-code-comments) | Never write explanatory code comments; prefer clear names |
 | [`anti-vibe-ui`](skills/anti-vibe-ui) | Ban list + audit checklist against the AI-slop UI fingerprint |
+| [`apple-design`](skills/apple-design) | Fluid, physical interface motion translated from Apple design talks to the web |
+| [`kolejain-website-craft`](skills/kolejain-website-craft) | Marketing-site craft: strategy, hierarchy, colour, type, motion and a polish checklist |
+| [`designer-website`](skills/designer-website) | Site-wide system for award-level marketing sites: nav, transitions, preloaders, page audits |
+| [`creative-scroll-hero`](skills/creative-scroll-hero) | Scroll-driven and 3D hero recipes: GSAP, Lenis, canvas sequences, R3F |
 | [`core-spec`](skills/core-spec) | Language-neutral SSOT: one-pagers, schemas, golden behavior recordings, manifest |
 | [`ssot-dev-loop`](skills/ssot-dev-loop) | Mandatory process: core before UI, regenerate products, verify, then shell |
 | [`parity-gates`](skills/parity-gates) | Local=CI verification; drift / empty-test / build-product discipline |
@@ -59,6 +63,10 @@ and unconditional on purpose.
 | [`expo-i18n`](skills/expo-i18n) | react-i18next conventions for translatable copy |
 | [`expo-shadcn-design-system`](skills/expo-shadcn-design-system) | Porting shadcn/ui components to React Native |
 | [`expo-mobile-distribution`](skills/expo-mobile-distribution) | EAS build + Fastlane/eas submit → TestFlight/Play |
+
+### Website design pack
+
+`kolejain-website-craft`, `designer-website` and `creative-scroll-hero` are a matched set: taste and process, then the site-wide system, then the scroll hero. Pair them with `anti-vibe-ui`, whose ban list overlaps the craft skill's "don't look vibe-coded" checks.
 
 ### SSOT / parity pack
 

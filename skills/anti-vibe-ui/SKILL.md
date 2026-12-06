@@ -111,5 +111,6 @@ Models fled purple into new medians. Do not “fix” purple by landing on these
 ## Relationship to other skills
 
 - **frontend-design**: choose a distinctive direction and signature; then pass this checklist
+- **kolejain-website-craft**: marketing-site craft. Its §8 "don't look vibe-coded" tests overlap this ban list. Use both. **designer-website** and **creative-scroll-hero** cover the site system and the scroll hero after a direction exists.
 - **nextjs-design-system / nextjs-i18n / nextjs-app-router-composition** (web) and **expo-shadcn-design-system / expo-i18n / expo-router-composition** (mobile): win on stack and structure; this skill only strips vibe tells that those skills do not already own
 - **copy-style**: align; never reintroduce em dashes or the Oxford comma in user-facing English
