@@ -58,16 +58,10 @@ for the same tool (e.g. a `.rumdl.toml` for the CLI/hooks and a
 takes precedence and silently ignores the other — if so, keep both in sync
 by hand.
 
-## 4. Tooling reference (generalize to the project's actual stack)
+## 4. Find the project's tools
 
-| File type                | Formatter       | Linter              |
-| ------------------------- | ---------------- | -------------------- |
-| `.md`                     | e.g. `oxfmt`     | e.g. `rumdl`         |
-| `.json`, `.yaml`, `.yml`  | e.g. `oxfmt`     | schema/shape checks if applicable |
-| `.sh`                     | `shfmt`          | `shellcheck`         |
-| `.py`                     | `ruff format`    | `ruff check`         |
-| `.ts`, `.tsx`, `.js`      | project formatter | project linter (eslint/oxlint/biome) |
-
+Read the formatter and linter for each file type from the project's own
+config (package scripts, hook config, CI workflow). Do not assume a tool.
 If a required binary is missing, run the project's setup script
 (`npm run setup` or equivalent) before assuming the check is broken.
 
@@ -76,3 +70,15 @@ If a required binary is missing, run the project's setup script
 If the change touched structured data, schemas, or templates that have a
 validator script, run it as part of "done" — don't rely solely on the
 generic lint/format check to catch structural regressions in data files.
+
+## 6. Report
+
+State each command you ran and its exit status. A check you did not run is
+reported as not run, never as passing.
+
+If a check only ran because you remembered it, offer to wire it into the
+pre-commit hook or CI so the next change cannot skip it.
+
+## Related skills
+
+- [`parity-gates`](../parity-gates): the stricter gate when a core-spec / parity stack is present

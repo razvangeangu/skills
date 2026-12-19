@@ -101,12 +101,22 @@ test runner's module mapper.
    once from a single providers/root entry point, not scattered across
    routes.
 
+If the project lints with ESLint, offer a `no-restricted-imports` pattern
+that rejects `./*` and `../*` inside the app, so a relative import fails the
+check instead of depending on this rule being read.
+
 ## Conventions
 
-- Import path alias: `@/components/…`, never relative imports.
-- UI primitives: use the shared design-system package when available;
-  fall back to raw React Native primitives until it covers the need.
+- UI primitives: use the shared design-system package
+  ([`expo-shadcn-design-system`](../expo-shadcn-design-system)) when
+  available; fall back to raw React Native primitives until it covers the need.
 - Copy: user-visible strings belong in the message files, not inline
-  literals (see an i18n skill).
+  literals (see [`expo-i18n`](../expo-i18n)).
 - Extract only what the task needs — don't drive-by-refactor unrelated
   screens while touching one.
+
+## Related skills
+
+- [`expo-i18n`](../expo-i18n): where copy lives and how screens read it
+- [`expo-shadcn-design-system`](../expo-shadcn-design-system): the primitives these screens compose
+- [`nextjs-app-router-composition`](../nextjs-app-router-composition): the same concern on the Next.js App Router

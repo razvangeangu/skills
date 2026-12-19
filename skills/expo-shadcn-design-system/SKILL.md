@@ -158,8 +158,7 @@ standalone) rather than mixing icon sets.
 
 ## Related skills
 
-| Skill | Role |
-| --- | --- |
-| `expo-router-composition` | Screen layout, navigation — this skill covers the primitives it composes |
-| `expo-i18n` | User-visible strings on components belong in the message file |
-| `anti-vibe-ui` | Visual polish still routes through theme tokens, never one-off colors |
+- [`expo-router-composition`](../expo-router-composition): screen layout and navigation. This skill covers the primitives it composes.
+- [`expo-i18n`](../expo-i18n): user-visible strings on components belong in the message file
+- [`anti-vibe-ui`](../anti-vibe-ui): visual polish still routes through theme tokens, never one-off colors
+- [`nextjs-design-system`](../nextjs-design-system): the web counterpart whose component API this package mirrors

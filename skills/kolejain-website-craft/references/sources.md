@@ -99,3 +99,67 @@ No Shorts or live streams exist on the channel (those tabs returned 0 items).
 - How to properly layout a website (in 8 minutes) (Payton Clark Smith) https://www.youtube.com/watch?v=by8f2vYoJAE
 - Vibe coding beautiful UIs in 3 simple steps (Morning Maker Show with Sandra and Dan) https://www.youtube.com/watch?v=p_q7-iW606U
 - 6 EASY Tips to 10x Any Site's Design (Self-Made Web Designer) https://www.youtube.com/watch?v=pbhLsV-Dyho
+
+## D. Citation tag key
+
+Maps the `[Kole: x]` and `[Creator: x]` tags used in [SKILL.md](../SKILL.md) and [techniques.md](techniques.md) to a video. Kole = Kole Jain.
+
+| Tag | Video | URL |
+|---|---|---|
+| Kole: vibe coder | Why everyone can tell you're a vibe coder | https://www.youtube.com/watch?v=NHOCPS1G1xw |
+| Kole: SaaS mistakes | 5 SaaS UI/UX mistakes that SCREAM you Vibe Code | https://www.youtube.com/watch?v=PDcQJOPby1k |
+| Kole: 7 mistakes | 7 UI/UX mistakes that SCREAM you're a beginner | https://www.youtube.com/watch?v=AH_ugxmLeUM |
+| Kole: 60-30-10 | Why the 60-30-10 Rule is RUINING Your UI Designs | https://www.youtube.com/watch?v=66oOi9OLMCw |
+| Kole: 7 colour mistakes | The 7 Color Mistakes that RUIN your UI Designs | https://www.youtube.com/watch?v=EOcY3hPMQkk |
+| Kole: Every concept | Every UI/UX Concept Explained in Under 10 Minutes | https://www.youtube.com/watch?v=EcbgbKtOELY |
+| Kole: 8 cheat codes | The 8 UI/UX Cheat Codes for INSTANTLY Better Designs | https://www.youtube.com/watch?v=c1TvOcKdBVE |
+| Kole: 8 hacks | 8 Web Design Hacks To ACTUALLY Make Your Designs Better | https://www.youtube.com/watch?v=Lp6ey4AyDzA |
+| Kole: 10 minutes | The stupid simple way to learn UI/UX design in exactly 10 minutes | https://www.youtube.com/watch?v=9WVt1CelBfg |
+| Kole: Four levels | The 4 Levels of Landing Page UI/UX Design | https://www.youtube.com/watch?v=eMMiLeo_UGI |
+| Kole: 4 hacks | 4 UI Design Hacks to KILL boring designs | https://www.youtube.com/watch?v=SfX43uIubj4 |
+| Kole: Captivating sections | The Formula Behind Truly Captivating UI Sections | https://www.youtube.com/watch?v=tNMAFjzapOk |
+| Kole: Think like a genius designer | How to think like a GENIUS UI/UX designer | https://www.youtube.com/watch?v=HE4rLEQpiXY |
+| Kole: Product designer | Stop Making Pretty UIs. Think Like a Product Designer | https://www.youtube.com/watch?v=ADaQuZS04Rc |
+| Kole: 7 layouts from 50 | 7 Modern UI Layouts from 50 Top Software Companies | https://www.youtube.com/watch?v=VPeTgU7la34 |
+| Kole: Website layouts 2024 | Website Layouts To Make A Professional Website Design in 2024 | https://www.youtube.com/watch?v=P2ksReDwWkE |
+| Kole: Awful to amazing | Awful To AMAZING Web Designs Easily | https://www.youtube.com/watch?v=ulSOdTgoGeY |
+| Kole: 5 trendy animations | 5 Trendy Animations to Steal for Your Next Web Design | https://www.youtube.com/watch?v=ZsP20PN14O0 |
+| Kole: 7 trends | 7 ui design trends that are CRIMINALLY slept on | https://www.youtube.com/watch?v=EHwZzWd-OnQ |
+| Kole: Typography | Mathematically Perfect Typography for Web Design | https://www.youtube.com/watch?v=7sUUzOCv47U |
+| Kole: Fisker redesign | I Redesigned a Failing Tesla WANNABE Full Website To SAVE It | https://www.youtube.com/watch?v=V3Omp1hm0Sg |
+| Kole: Google AI redesign | I Redesigned Google's AI Website from SCRATCH | https://www.youtube.com/watch?v=pGYLZyBE32o |
+| Kole: ONE change | Make ONE Design Change to Actually Land Clients | https://www.youtube.com/watch?v=5JxUJ1fuyO8 |
+| Kole: present UIs | The DEFINITIVE process to present UIs like a pro | https://www.youtube.com/watch?v=7cTdCu8HMgM |
+| Kole: Vibe coding a pro UI | Vibe Coding a Pro UI in SECONDS With AI | https://www.youtube.com/watch?v=xHD01_Onac0 |
+| Kole: Swipe interactions | Master the 3 Types of CRAZY Mobile UI Swipe Interactions | https://www.youtube.com/watch?v=14h1VnkQvIc |
+| Kole: Mobile UI | Everything you need to know about Mobile App UI's in 8 minutes | https://www.youtube.com/watch?v=Gfsd8NNuD9g |
+| Kole: no-code 3D website | How hard is it to REALLY make a no-code 3D animated website? | https://www.youtube.com/watch?v=A_Ozpb0XDuw |
+| Kole: 6 things | 6 Things You Probably Need to Hear (as a web designer) | https://www.youtube.com/watch?v=6CC8lLnqa28 |
+| Kole: Portfolio breakdown | Professional Portfolio Breakdown | https://www.youtube.com/watch?v=ToJiXPTNnLY |
+| Kole: no experience | Create A Portfolio With No Experience | https://www.youtube.com/watch?v=59XWYgN00nQ |
+| Kole: Loading animations | Prototyping Professional Load Animations in Figma / Developing Premium Load animations (Parts 1-2) | https://www.youtube.com/watch?v=nl8OFGdx75w , https://www.youtube.com/watch?v=d4MF6pdAZNw |
+| Creator: 7 minutes | Give Me 7 Minutes & Your Web Design Skills Will Take Off (Self-Made Web Designer) | https://www.youtube.com/watch?v=1NTKwpAVcHg |
+| Creator: 5 skills | The Only 5 Web Design Skills That Actually Matter (Self-Made Web Designer) | https://www.youtube.com/watch?v=vbFn0C-pvis |
+| Creator: Web design process | Complete Web Design Process (Self-Made Web Designer) | https://www.youtube.com/watch?v=T5JglDcd54A |
+| Creator: Sajid top-tier | The Easy Way to Design Top Tier Websites (Sajid) | https://www.youtube.com/watch?v=qyomWr_C_jA |
+| Creator: Sajid typography | The 80% of UI Design - Typography (Sajid) | https://www.youtube.com/watch?v=9-oefwZ6Z74 |
+| Creator: Sajid UI colors | The Easy Way to Pick UI Colors (Sajid) | https://www.youtube.com/watch?v=vvPklRN0Tco |
+| Creator: DesignSpo | The ULTIMATE Guide To Typography For Beginners | https://www.youtube.com/watch?v=AXpxZMRM1EY |
+| Creator: Satori layout | The FULL 2026 Guide To Layout & Composition (Satori Graphics) | https://www.youtube.com/watch?v=PKfZ1gnVJ44 |
+| Creator: Swiss web design | Swiss web design: simple, but it works (Phoebe Yu) | https://www.youtube.com/watch?v=qdHipyZgOTY |
+| Creator: Psychology of premium | The Psychology of Premium Websites (Sam Crawford) | https://www.youtube.com/watch?v=f2mGqlLLqok |
+| Creator: Larose top 5 | My Top 5 Techniques for Web Animation (Olivier Larose) | https://www.youtube.com/watch?v=9eHEOAn2FOA |
+| Creator: Lando Norris stack | this website is insane (stack explained) (Syntax) | https://www.youtube.com/watch?v=HzL65tTeANs |
+| Creator: Codegrid 3D scroll | This 3D Scroll Animation Makes Your Product Page Feel Alive (Codegrid) | https://www.youtube.com/watch?v=gIPk9j4byQs |
+| Creator: Next level websites | Why My Websites Always Look Next Level (Nicolai Palmkvist) | https://www.youtube.com/watch?v=YvLgZiwoT3U |
+| Creator: Awwwards portfolio | I Built an Awwwards-Level Portfolio (Jason Zubiate) | https://www.youtube.com/watch?v=_BZZkFzuLQs |
+| Creator: $500/$5k/$50k | $500 vs $5,000 vs $50,000 Websites (Flux Academy) | https://www.youtube.com/watch?v=GFTDR8_q63M |
+| Creator: Accessibility | The Only Accessibility Video You Will Ever Need (Web Dev Simplified) | https://www.youtube.com/watch?v=2oiBKSjOOFE |
+| Creator: 7 levels | The 7 Levels of Building ELITE Websites with Claude Code (Chase AI) | https://www.youtube.com/watch?v=1PXFAFMgdns |
+| Creator: Claude Code workflow | The EASY way to build a beautiful website with Claude Code (Create a Pro Website) | https://www.youtube.com/watch?v=fDTwHIKltpc |
+| Creator: Claude design skills | Insane Claude Design Skills You Need To Build Beautiful Websites (AI LABS) | https://www.youtube.com/watch?v=Ot582-E61ac |
+| Creator: Cursor 3 ways | 3 Ways to Build ACTUALLY Beautiful Websites Using Cursor AI (AI LABS) | https://www.youtube.com/watch?v=djDZHAi75dk |
+| Creator: Three.js w/ Claude | How I Build Insane Three.js Websites With Claude Opus 5 (DesignCode) | https://www.youtube.com/watch?v=G-F5Qvy-7KM |
+| Creator: Codex | Build beautiful frontends with OpenAI Codex (OpenAI) | https://www.youtube.com/watch?v=fK_bm84N7bs |
+| Creator: Vibe coding is a trap | Vibe Coding is a Trap (DevForge) | https://www.youtube.com/watch?v=ya6520zh4pQ |
+| Creator: Jenny Wen | The design process is dead (Hatch Conference) | https://www.youtube.com/watch?v=4u94juYwLLM |

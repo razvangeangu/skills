@@ -1,6 +1,6 @@
 # Techniques and per-video notes
 
-Tags: **(+)** = my addition from well-known practice, not in the transcripts. Everything else is paraphrased from the named video (URLs in [sources.md](sources.md); short key in [SKILL.md](../SKILL.md)).
+Tags: **(+)** = my addition from well-known practice, not in the transcripts. Everything else is paraphrased from the named video (URLs in [sources.md](sources.md); tag key in [sources.md](sources.md)).
 
 ## 1. Kole Jain: web and landing page craft
 

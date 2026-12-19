@@ -31,8 +31,8 @@ i18n navigation module) over the raw `next/link`.
    `messages/<locale>.json` for each supported locale, not hard-coded in
    TSX/TS.
 
-2. **Copy style** — see the `copy-style` skill (no Oxford comma, no em
-   dash); applies to all English user-facing copy here too.
+2. **Copy style** — English user-facing copy follows
+   [`copy-style`](../copy-style).
 
 3. **Client components: `useTranslations("namespace")`** — call
    `useTranslations` with the JSON top-level namespace used for that UI
@@ -100,7 +100,8 @@ i18n navigation module) over the raw `next/link`.
    code: URLs, enum/internal identifiers, route paths, design tokens,
    technical config. If a string is ever shown to the user, move it to
    messages. Route-scoped non-copy config belongs in `(constants)/`, not
-   message files (see the App Router composition skill).
+   message files (see
+   [`nextjs-app-router-composition`](../nextjs-app-router-composition)).
 
 8. **Metadata and titles** — use `getTranslations` in `generateMetadata` so
    titles and descriptions stay translatable, rather than hard-coding meta
@@ -112,10 +113,29 @@ i18n navigation module) over the raw `next/link`.
     that narrow locale codes); and making sure static params generation and
     any locale-detecting middleware cover the new locale.
 
+10. **Plurals** — use ICU plural syntax in the message and pass `count`
+    from code. Never branch on the number in TSX.
+
+    ```json
+    "members": "{count, plural, =0 {No members} one {# member} other {# members}}"
+    ```
+
+    ```tsx
+    t("members", { count: band.members.length })
+    ```
+
+## Verify
+
+Before finishing, scan the diff for user-visible string literals in JSX
+(`title=`, `placeholder=`, `aria-label=`, text children) and confirm every
+new key exists in each locale file.
+
+If the project lints with ESLint, offer `react/jsx-no-literals` so a
+hard-coded string fails the check instead of relying on this review.
+
 ## Related skills
 
-| Skill                              | Role                                                                          |
-| ------------------------------------ | -------------------------------------------------------------------------------- |
-| `nextjs-app-router-composition`      | Copy lives in components/screens, not as string literals in `(constants)/`   |
-| `nextjs-design-system`               | Visual primitives; still no hard-coded user-facing strings in UI             |
-| `copy-style`                         | No Oxford comma / no em dash, applied to all user-facing copy here           |
+- [`nextjs-app-router-composition`](../nextjs-app-router-composition): copy lives in components and screens, not as string literals in `(constants)/`
+- [`nextjs-design-system`](../nextjs-design-system): visual primitives, still no hard-coded user-facing strings
+- [`copy-style`](../copy-style): no Oxford comma and no em dash in user-facing copy
+- [`expo-i18n`](../expo-i18n): the same concern with react-i18next

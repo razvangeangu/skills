@@ -1,14 +1,13 @@
 ---
 name: core-spec
 description: >-
-  Defines and maintains a language-neutral single source of truth for product
-  behavior: feature one-pagers, serializable State/Action/Effect schemas, golden
-  behavior recordings, and a manifest. Use when designing shared memory across
-  platforms, porting a feature to another language, authoring or changing core
-  business logic, or when the user mentions core spec, SSOT, parity fixtures,
-  behavior recordings, portable kernel, or single source of truth. Triggers:
-  core-spec, feature one-pager, golden fixtures, behavior recordings, portable
-  kernel, shared memory, multi-platform SoT, language-neutral spec.
+  Use when designing shared behavior across platforms, porting a feature to
+  another language, or authoring or changing core business logic: defines and
+  maintains a language-neutral single source of truth made of feature
+  one-pagers, serializable State/Action/Effect schemas, golden behavior
+  recordings and a manifest. Triggers: core-spec, SSOT, single source of
+  truth, feature one-pager, golden fixtures, behavior recordings, parity
+  fixtures, portable kernel, shared memory, language-neutral spec.
 ---
 
 # Core spec — language-neutral source of truth

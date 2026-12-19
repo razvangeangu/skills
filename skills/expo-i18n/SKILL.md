@@ -23,8 +23,8 @@ in the app root or providers entry point.
    toast text, `accessibilityLabel` / `accessibilityHint`, stack/tab header
    `title` values) belongs in the message file, not hard-coded in TSX/TS.
 
-2. **Copy style** — see the `copy-style` skill (no Oxford comma, no em
-   dash); applies to all English user-facing copy here too.
+2. **Copy style** — English user-facing copy follows
+   [`copy-style`](../copy-style).
 
 3. **Retrieve copy with `useTranslation()`**:
 
@@ -108,19 +108,22 @@ in the app root or providers entry point.
    must call `t('…')` inside a component so they stay translatable; avoid
    static title strings in layout files.
 
-9. **Review step** — before finishing, scan the diff for user-visible
-   string literals in JSX (`title=`, `placeholder=`, `<Text>`, subtitles).
-   Watch for hard-coded counts, names, or placeholder copy sitting beside
-   properly-keyed strings.
-
-10. **Future locales** — adding a language means a new message file, a
+9. **Future locales** — adding a language means a new message file, a
    `resources` entry in the i18n init, and extending the locale-config list
    when locale switching is wired up.
 
+## Verify
+
+Before finishing, scan the diff for user-visible string literals in JSX
+(`title=`, `placeholder=`, `<Text>`, subtitles). Watch for hard-coded
+counts, names, or placeholder copy sitting beside properly-keyed strings.
+
+If the project lints with ESLint, offer `react/jsx-no-literals` so a
+hard-coded string fails the check instead of relying on this review.
+
 ## Related skills
 
-| Skill | Role |
-| --- | --- |
-| `expo-router-composition` | Copy lives in screen/section components, not route files |
-| `expo-shadcn-design-system` | Text/typography component to use as `Trans` parent |
-| `copy-style` | No Oxford comma / no em dash, applied to all user-facing copy here |
+- [`expo-router-composition`](../expo-router-composition): copy lives in screen and section components, not route files
+- [`expo-shadcn-design-system`](../expo-shadcn-design-system): the text component to use as the `Trans` parent
+- [`copy-style`](../copy-style): no Oxford comma and no em dash in user-facing copy
+- [`nextjs-i18n`](../nextjs-i18n): the same concern with next-intl

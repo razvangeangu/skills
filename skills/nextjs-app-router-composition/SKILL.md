@@ -69,8 +69,10 @@ to one segment.
   importing another route's `(hooks)` / `(components)` across unrelated
   segments; extract to a shared location when truly shared.
 
-- Shared UI primitives live wherever the design-system skill/package points
-  (e.g. a shared `ui` workspace package) — not duplicated per route.
+- Shared UI primitives live wherever
+  [`nextjs-design-system`](../nextjs-design-system) or the project's UI
+  package points (e.g. a shared `ui` workspace package) — not duplicated per
+  route.
 
 - **URL paths** (`href`, `redirect`, `Link`) stay normal App Router paths —
   none of `(components)`, `(hooks)`, `(constants)`, … ever appear in URLs.
@@ -92,14 +94,12 @@ when used by **multiple unrelated** routes. Prefer segment-local
 `(components)` / `(hooks)` / `(constants)` first.
 
 **User-facing copy** stays in message files, not as string literals in
-`(constants)/` — see an i18n skill for the project's translation setup.
+`(constants)/` — see [`nextjs-i18n`](../nextjs-i18n).
 
 ## Conventions
 
-- **Copy:** each component that shows user-facing strings should read
-  translations locally rather than having a translator function threaded
-  through props from a parent, unless there's a concrete reason (non-component
-  module, injected test mock, callback factory that can't call hooks).
+- **Copy:** each component reads its own translations. The rule and its
+  exceptions live in [`nextjs-i18n`](../nextjs-i18n).
 
 - **Primitives:** compose from the shared UI package where a primitive
   exists rather than reinventing buttons/dialogs/forms from raw markup.
@@ -112,3 +112,9 @@ when used by **multiple unrelated** routes. Prefer segment-local
 
 - **Naming:** clear file names (`*-screen.tsx`, `*-section.tsx`, `use-*.ts`,
   or domain names like `hero.tsx`) consistent with the route's purpose.
+
+## Related skills
+
+- [`nextjs-i18n`](../nextjs-i18n): where copy lives and how components read it
+- [`nextjs-design-system`](../nextjs-design-system): shared primitives, tokens and motion
+- [`expo-router-composition`](../expo-router-composition): the same concern on Expo Router

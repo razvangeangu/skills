@@ -1,13 +1,12 @@
 ---
 name: feature-boundary
 description: >-
-  Enforces strict core-vs-shell architecture: pure behavior packages stay free
-  of UI/host frameworks; shells project state and report actions; workers sit
-  behind ports. Use when adding packages, importing dependencies, scaffolding
-  features, or when the user mentions host lane, core boundary, Node vs Feature,
-  package graph, or architecture rules. Triggers: feature boundary, host lane,
-  core vs shell, package boundary, no UI in core, reducer purity, workers and
-  ports, architecture rules.
+  Use when adding packages, importing dependencies or scaffolding features in
+  a core-vs-shell architecture: pure behavior packages stay free of UI and
+  host frameworks, shells project state and report actions, workers sit behind
+  ports. Triggers: feature boundary, host lane, core vs shell, package
+  boundary, no UI in core, reducer purity, workers and ports, Node vs
+  Feature, package graph, architecture rules.
 ---
 
 # Feature boundary — core vs shell

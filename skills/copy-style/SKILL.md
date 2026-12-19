@@ -49,3 +49,16 @@ Good: Free delivery on orders: mainland UK only.
 
 An en dash in a numeric range (`150–160`) is fine — this targets the em
 dash and double-hyphen used as punctuation, not ranges.
+
+## Enforce
+
+The em dash rule is mechanical. Where the project keeps copy in message
+files, offer a check in the pre-commit hook or CI that fails when those files
+contain `—` or ` -- `, so the rule stops depending on anyone remembering it.
+The serial comma needs judgment (a list item versus an independent clause),
+so it stays a review rule.
+
+## Related skills
+
+- [`nextjs-i18n`](../nextjs-i18n) and [`expo-i18n`](../expo-i18n): where user-facing strings live
+- [`anti-vibe-ui`](../anti-vibe-ui): lists the em dash as an AI-copy tell

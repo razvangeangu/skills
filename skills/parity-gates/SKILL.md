@@ -1,13 +1,12 @@
 ---
 name: parity-gates
 description: >-
-  Enforces automated verification for a core-spec / parity stack: local checks
-  must match CI, build products must not be hand-edited, drift and empty-test
-  runs fail. Use before claiming feature or architecture work is done, when
-  regenerating fixtures/tokens/mocks, or when the user mentions parity, verify,
-  record --check, checks.sh, drift, or local equals CI. Triggers: parity gates,
-  verify, record check, drift check, build products, local equals CI, checks.sh,
-  empty tests fail, codegen check.
+  Use before claiming feature or architecture work is done in a core-spec /
+  parity stack, and whenever fixtures, tokens or mocks are regenerated: local
+  checks must match CI, build products are never hand-edited, drift and
+  empty-test runs fail. Triggers: parity gates, verify, record --check, drift
+  check, build products, local equals CI, checks.sh, empty tests fail,
+  codegen check.
 ---
 
 # Parity gates — verify before "done"

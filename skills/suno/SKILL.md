@@ -1,19 +1,20 @@
 ---
 name: suno
 description: >-
-  Builds a paste-ready Suno Custom Mode pack: title, structured lyrics
-  (generate, paste, or web-fetch for covers), Style tags (max 1000 chars),
-  optional Exclude tags, vocal gender, weirdness, style influence, and
-  variety. Use for idea songs, covers, or inspired-by tracks. Chat-only
-  output. Triggers: Suno, Custom Mode, style tags, exclude styles,
-  weirdness, style influence, variety, lyrics, song prompt, cover,
-  inspired-by, generate song.
+  Use when the user wants a song for Suno, as an idea song, a cover or an
+  inspired-by track: builds a paste-ready Custom Mode pack with title,
+  structured lyrics (generated, pasted or fetched for covers), Style tags
+  (max 1000 chars), optional Exclude tags, vocal gender, weirdness, style
+  influence and variety. Chat-only output. Triggers: Suno, Custom Mode, style
+  tags, exclude styles, weirdness, style influence, variety, lyrics, song
+  prompt, cover, inspired-by, generate song.
 ---
 
 # Suno Custom Mode pack
 
 Emit one **chat paste pack** the user drops into suno.com/create → Custom.
-No files, no session writes. Count Style characters before delivering.
+No files, no session writes. Count Style characters before delivering, with a tool when a shell is
+available (`printf %s "$style" | wc -m`). Do not estimate the length.
 
 For tags, sliders, and lyric-mode detail, read [reference.md](reference.md).
 For worked packs, see [examples.md](examples.md).

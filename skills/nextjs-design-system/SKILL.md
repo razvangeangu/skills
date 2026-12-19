@@ -5,8 +5,9 @@ description: >-
   Tailwind classes, shadcn-based primitives from a shared UI package, theme
   tokens, or motion. Prefers shared registry components over bespoke controls.
   Covers Tailwind v4, tokens in a shared globals.css, and adding missing
-  shadcn blocks via the CLI. Apply alongside an i18n skill for copy and an
-  App Router composition skill for feature UI placement.
+  shadcn blocks via the CLI. Triggers: shadcn, Tailwind, design tokens,
+  globals.css, theme, dark mode, new component, UI primitive, cn, motion,
+  animation.
 ---
 
 # Next.js — UI & design system
@@ -52,8 +53,9 @@ delight — without slowing tasks or fighting existing primitives.
 3. **Client boundary** — a React motion library runs only in client
    components. Keep animated islands small; pass data from Server
    Components as props. Extract a small client leaf component
-   (`…-motion.tsx`) per the App Router composition skill rather than making
-   a whole route client-only.
+   (`…-motion.tsx`) per
+   [`nextjs-app-router-composition`](../nextjs-app-router-composition)
+   rather than making a whole route client-only.
 
 4. **Accessibility** — honor `prefers-reduced-motion` (e.g.
    `useReducedMotion()`) to shorten, skip, or replace motion; never gate
@@ -119,7 +121,7 @@ through the shared token classes.
    behavior accessible (labels, focus rings, disabled states).
 
 5. **New feature UI** — colocate route-specific pieces under the route per
-   the App Router composition skill. Keep shared chrome in the app's
+   [`nextjs-app-router-composition`](../nextjs-app-router-composition). Keep shared chrome in the app's
    `src/components/`; keep primitives in the shared UI package.
 
 ## Tailwind usage
@@ -130,9 +132,15 @@ through the shared token classes.
   (e.g. `next-themes`); avoid hard-coded light-only grays for elements that
   should adapt.
 
-## Cross-skills
+## Verify
 
-- **Copy** — all user-visible strings go through the project's i18n setup,
-  never hard-coded (see an i18n skill).
-- **Composition** — feature sections belong in `(components)/`; keep
-  `page.tsx` thin (see an App Router composition skill).
+Render the changed screen in light and dark themes and with reduced motion
+on. Run the app's typecheck and lint before calling it done.
+
+## Related skills
+
+- [`nextjs-i18n`](../nextjs-i18n): every user-visible string goes through the i18n setup, never hard-coded
+- [`nextjs-app-router-composition`](../nextjs-app-router-composition): feature sections belong in `(components)/`, `page.tsx` stays thin
+- [`apple-design`](../apple-design): physics for gesture-driven motion
+- [`anti-vibe-ui`](../anti-vibe-ui): audit against unmodified-default chrome
+- [`expo-shadcn-design-system`](../expo-shadcn-design-system): the same concern on React Native

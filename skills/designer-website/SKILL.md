@@ -11,11 +11,12 @@ description: >-
   Triggers: designer website, award-level site, page transition, preloader,
   full-screen menu, custom cursor, motion tokens, site audit, Awwwards.
 ---
+
 # Designer website
 
 Make a whole site feel authored: one idea, one visual language, one motion language, applied on every page, from menu to footer to 404. The model is landonorris.com by OFF+BRAND (Awwwards Site of the Year 2025). Apple product pages are the model for product storytelling. Calm hospitality and real-estate sites (Tengile MalaMala, White Desert, DDD Hotel, Vide Infra's residential sites) show how much of that craft a booking-led business can carry.
 
-Before anything, read the project's brand and design files (BRAND.md, DESIGN.md, tokens, theme.json, any `*-notes.md` for this skill). Never invent a palette, typeface or voice the brand already defines. Extend the system, and record every extension in the design doc. For the hero or any scroll-driven story, also load the [`creative-scroll-hero`](../creative-scroll-hero) skill (pinned chapters, Lenis, canvas image sequences, React Three Fiber explode views, SVG line drawing, CSS scroll timelines). Upstream taste, hierarchy, colour, type and the "don't look vibe-coded" checks live in [`kolejain-website-craft`](../kolejain-website-craft). The default AI-slop ban list is [`anti-vibe-ui`](../anti-vibe-ui).
+Before anything, read the project's brand and design files (BRAND.md, DESIGN.md, tokens, theme.json, any `*-notes.md` for this skill). Never invent a palette, typeface or voice the brand already defines. Extend the system, and record every extension in the design doc.
 
 ## 1. What makes a site feel designer-made
 
@@ -86,28 +87,9 @@ Before anything, read the project's brand and design files (BRAND.md, DESIGN.md,
 - Keep an inline nav on desktop when there are more than 4 or 5 important destinations; use the full-screen menu on tablet and mobile.
 - Accessibility: `<button aria-expanded aria-controls>`, focus moves in and is trapped, Escape closes and returns focus, body scroll locked, real `<a>` links.
 
-```js
-const btn = document.querySelector("[data-menu-toggle]");
-const menu = document.getElementById(btn.getAttribute("aria-controls"));
-const open = () => {
-  menu.hidden = false; btn.setAttribute("aria-expanded", "true");
-  document.documentElement.classList.add("menu-open");
-  gsap.timeline()
-    .fromTo(menu, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.6, ease: "expo.inOut" })
-    .from(menu.querySelectorAll("[data-menu-link]"), { yPercent: 100, autoAlpha: 0, stagger: 0.05, duration: 0.5, ease: "expo.out" }, "-=0.25");
-  menu.querySelector("a")?.focus();
-};
-```
+Code: **Full-screen menu open** in [references/recipes.md](references/recipes.md).
 
-```js
-let last = scrollY;
-addEventListener("scroll", () => {
-  const y = scrollY, h = document.querySelector("[data-header]");
-  if (Math.abs(y - last) > 6) h.classList.toggle("is-hidden", y > last && y > 120);
-  h.classList.toggle("is-solid", y > innerHeight * 0.6);
-  last = y;
-}, { passive: true });
-```
+Code: **Header hide and show** in [references/recipes.md](references/recipes.md).
 
 ## 5. Page transitions
 
@@ -119,23 +101,9 @@ Rules: 400 to 900 ms total; the new page is interactive immediately; never block
 | MPA wanting full control | Barba.js or Taxi.js (Lando) | PJAX swaps a container; re-init scripts, analytics, forms and widgets on every swap. |
 | Next.js / React | React `<ViewTransition>` (experimental) or Motion `AnimatePresence` | Keep shared-element names stable; test streaming. |
 
-```css
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: 300ms var(--ease-in) both fade-out; }
-::view-transition-new(root) { animation: 500ms var(--ease-out) both slide-up; }
-.card-media { view-transition-name: var(--vt-name); } /* same name on card and detail hero */
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
-```
+Code: **Cross-document View Transitions** in [references/recipes.md](references/recipes.md).
 
-```js
-import { Core, Transition } from "@unseenco/taxi";
-class Panel extends Transition {
-  onLeave({ done }) { gsap.to(".tx-panel", { yPercent: 0, duration: 0.5, ease: "expo.inOut", onComplete: done }); }
-  onEnter({ done }) { gsap.to(".tx-panel", { yPercent: -100, duration: 0.6, ease: "expo.inOut", onComplete: done }); }
-}
-const taxi = new Core({ transitions: { default: Panel } });
-taxi.on("NAVIGATE_END", () => { ScrollTrigger.refresh(); initPage(); });
-```
+Code: **Taxi.js panel transition** in [references/recipes.md](references/recipes.md).
 
 Markup: `<main data-taxi><article data-taxi-view>...</article></main>`; links to booking engines, downloads and language switches opt out with `data-taxi-ignore`. Barba is equivalent.
 
@@ -150,38 +118,15 @@ Markup: `<main data-taxi><article data-taxi-view>...</article></main>`; links to
 
 **Custom cursor:** desktop with a fine pointer only, and only where it adds meaning ("Drag", "Play", "View"). Never hide the native cursor on text, forms or booking flows.
 
-```js
-if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
-  const dot = document.querySelector(".cursor");
-  const x = gsap.quickTo(dot, "x", { duration: 0.35, ease: "power3" });
-  const y = gsap.quickTo(dot, "y", { duration: 0.35, ease: "power3" });
-  addEventListener("pointermove", (e) => { x(e.clientX); y(e.clientY); });
-  document.querySelectorAll("[data-cursor]").forEach((el) => {
-    el.addEventListener("pointerenter", () => dot.dataset.label = el.dataset.cursor);
-    el.addEventListener("pointerleave", () => delete dot.dataset.label);
-  });
-}
-```
+Code: **Custom cursor** in [references/recipes.md](references/recipes.md).
 
 **Magnetic hover:** primary CTAs and round icon buttons only, under 6 to 10 px, spring back. Not on nav text, lists or touch.
 
-```js
-el.addEventListener("pointermove", (e) => {
-  const r = el.getBoundingClientRect();
-  gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.2, y: (e.clientY - r.top - r.height / 2) * 0.2, duration: 0.3 });
-});
-el.addEventListener("pointerleave", () => gsap.to(el, { x: 0, y: 0, duration: 0.6, ease: "elastic.out(1, 0.5)" }));
-```
+Code: **Magnetic hover** in [references/recipes.md](references/recipes.md).
 
 **Link hover (text roll):** a duplicate label (`aria-hidden`) slides up.
 
-```css
-.roll { display: inline-grid; overflow: hidden; }
-.roll > span { grid-area: 1 / 1; transition: transform 350ms var(--ease-out); }
-.roll > span + span { transform: translateY(100%); }
-.roll:hover > span:first-child, .roll:focus-visible > span:first-child { transform: translateY(-100%); }
-.roll:hover > span + span, .roll:focus-visible > span + span { transform: none; }
-```
+Code: **Link text roll** in [references/recipes.md](references/recipes.md).
 
 **Underline draw:** `background-size` from `0 1px` to `100% 1px`, or the brand line drawn with SVG `stroke-dashoffset`. **Buttons:** fill wipe from the pointer side, press scale 0.97 at 100 ms, focus ring in the signal color, loading state that keeps width. **Rive:** small state machines for logo, menu button, icons; pause on the end state under reduced motion.
 
@@ -191,14 +136,7 @@ el.addEventListener("pointerleave", () => gsap.to(el, { x: 0, y: 0, duration: 0.
 
 **Image reveals:** clip-path from one edge plus inner image scale 1.15 to 1, under 1 s, triggered 15 to 20% into the viewport, once.
 
-```css
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal-img { animation: clip-in linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
-  }
-}
-@keyframes clip-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
-```
+Code: **Image reveal (CSS scroll-driven)** in [references/recipes.md](references/recipes.md).
 
 **Listing and card grids:** one image, a name in heading type, one fact line, whole-card link. Hover: image scales 1.04 over 600 ms, a frame or underline in the signal color, optional "View" cursor label. No tilt, glare or card parallax. Alternative: an index list (big names in rows, floating preview on hover) with a grid toggle, great for under 20 items. Filters are plain chips with instant results, GSAP Flip reordering, and state in the URL.
 
@@ -208,13 +146,7 @@ el.addEventListener("pointerleave", () => gsap.to(el, { x: 0, y: 0, duration: 0.
 
 **Marquee / ticker:** for places, partners or press. Velocity-reactive, paused on hover and reduced motion, duplicates `aria-hidden`.
 
-```js
-const tween = gsap.to(".marquee__track", { xPercent: -50, ease: "none", duration: 30, repeat: -1 });
-ScrollTrigger.create({ onUpdate: (s) => {
-  gsap.to(tween, { timeScale: 1 + Math.min(Math.abs(s.getVelocity()) / 400, 4), duration: 0.2, overwrite: true });
-  gsap.to(tween, { timeScale: 1, duration: 1, delay: 0.2 });
-}});
-```
+Code: **Velocity-reactive marquee** in [references/recipes.md](references/recipes.md).
 
 **Counters:** count up once at 50% visible, 1 to 1.5 s, `expo.out`, real numbers in the HTML.
 
@@ -228,21 +160,7 @@ ScrollTrigger.create({ onUpdate: (s) => {
 
 Expose effects as data attributes or classes editors can apply in the CMS, wired by one script:
 
-```js
-const fx = {
-  "reveal-lines": (el) => SplitText.create(el, { type: "lines", mask: "lines", autoSplit: true,
-    onSplit: (s) => gsap.from(s.lines, { yPercent: 105, stagger: 0.08, duration: 0.9, ease: "expo.out",
-      scrollTrigger: { trigger: el, start: "top 85%", once: true } }) }),
-  "reveal-img": (el) => gsap.fromTo(el, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1, ease: "expo.out",
-      scrollTrigger: { trigger: el, start: "top 85%", once: true } }),
-  "parallax": (el) => gsap.to(el, { yPercent: -10, ease: "none", scrollTrigger: { trigger: el, scrub: true } }),
-  "bg": (el) => ScrollTrigger.create({ trigger: el, start: "top 50%", end: "bottom 50%",
-      onToggle: (s) => s.isActive && gsap.to("body", { backgroundColor: el.dataset.bg, duration: 0.6 }) }),
-};
-gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
-  document.querySelectorAll("[data-fx]").forEach((el) => el.dataset.fx.split(" ").forEach((k) => fx[k]?.(el)));
-});
-```
+Code: **Attribute effect registry** in [references/recipes.md](references/recipes.md).
 
 Document every effect name, where it is allowed and its reduced-motion behavior in the design doc.
 
@@ -341,43 +259,11 @@ Run on every template at 375, 768, 1440 and 1920 px, on both grounds and in ever
 
 ## 17. References
 
-**Primary model: Lando Norris (OFF+BRAND)**
-- https://landonorris.com/ and case study https://www.itsoffbrand.com/our-work/lando-norris
-- Awwwards entry: https://www.awwwards.com/sites/lando-norris
-- Teardown: https://rickcreates.com/r/2025-11-20-lando-norris
-- Codrops interview with its WebGL developer: https://tympanus.net/codrops/2025/12/05/from-illusions-to-optimization-the-creative-webgl-worlds-of-adrian-gubrica/
+Model sites, docs, companion agent skills, learning channels and inspiration galleries: [references/sources.md](references/sources.md).
 
-**Hospitality, real estate and architecture**
-- Tengile MalaMala: https://tengilemalamala.com/
-- White Desert: https://white-desert.com/
-- DDD Hotel: https://dddhotel.jp/en/
-- VERHOLY: https://verholy.com/en/
-- Ever (Vide Infra, Barba.js): https://ever-live-here.com/en/
-- Springs: https://springs.estate/ , ERA: https://era.estate/ , Silver Pinewood: https://silver-pinewood.com/
-- Horizonte Village: https://horizonte-village.com/
-- Numa: https://numastays.com/
-- Awwwards collections: https://www.awwwards.com/websites/hotel-restaurant/ , https://www.awwwards.com/websites/architecture/ , https://www.awwwards.com/websites/real-estate/
+## Related skills
 
-**Docs and tools**
-- GSAP (free incl. SplitText, Flip): https://gsap.com/docs/v3/Plugins/ScrollTrigger/ and https://gsap.com/docs/v3/Plugins/Flip/
-- Lenis https://lenis.darkroom.engineering , Taxi.js https://taxi.js.org , Barba.js https://barba.js.org , swup https://swup.js.org
-- Cross-document View Transitions: https://developer.chrome.com/docs/web-platform/view-transitions/cross-document
-- Scroll-driven animations: https://scroll-driven-animations.style
-- Motion https://motion.dev , Rive https://rive.app/docs , utopia.fyi https://utopia.fyi , Every Layout https://every-layout.dev
-- INP https://web.dev/articles/inp , WCAG 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
-
-**Companion agent skills**
-- GSAP official: https://github.com/greensock/gsap-skills
-- Emil Kowalski: https://github.com/emilkowalski/skills
-- Three.js / R3F: https://github.com/cloudai-x/threejs-skills
-- Anthropic frontend-design: https://github.com/anthropics/skills/tree/main/skills/frontend-design
-- Impeccable: https://github.com/pbakaus/impeccable
-- Vercel web-design-guidelines: https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
-
-**Learning**
-- Olivier Larose https://www.youtube.com/@olivierlarose1 , Codegrid https://www.youtube.com/@codegrid , Hyperplexed https://www.youtube.com/@Hyperplexed , Juxtopposed https://www.youtube.com/@Juxtopposed , Kevin Powell https://www.youtube.com/@KevinPowell , Three.js Journey https://threejs-journey.com , awwwards. https://www.youtube.com/@awwwardsTV
-- "I Rebuilt 3 Awwwards Page Transitions": https://www.youtube.com/watch?v=WmvpJ4KX30s
-- "Make Awwwards Worthy Website Animations": https://www.youtube.com/watch?v=oO8Eva13OY0
-
-**Inspiration galleries**
-Awwwards https://www.awwwards.com , Godly https://godly.website , Land-book https://land-book.com , Lapa Ninja https://www.lapa.ninja , SiteInspire https://www.siteinspire.com , Codrops https://tympanus.net/codrops/ , GSAP showcase https://gsap.com/showcase/ , FWA https://thefwa.com , Mobbin Sites https://mobbin.com/discover/sites/latest
+- [`creative-scroll-hero`](../creative-scroll-hero): load it for the hero or any scroll-driven story
+- [`kolejain-website-craft`](../kolejain-website-craft): upstream taste, hierarchy, colour, type and the "don't look vibe-coded" checks
+- [`anti-vibe-ui`](../anti-vibe-ui): the default AI-slop ban list
+- [`apple-design`](../apple-design): spring and gesture physics for anything the user drags

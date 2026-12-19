@@ -12,13 +12,12 @@ description: >-
   Triggers: scroll hero, pinned section, ScrollTrigger, Lenis, image sequence,
   WebGL, React Three Fiber, explode view, cinematic landing, award-level hero.
 ---
+
 # Creative scroll hero
 
 Build heroes people remember, that still load fast, read clearly and convert. The bar is Apple product pages, Awwwards Site of the Day work (for example landonorris.com by OFF+BRAND) and calm, confident hospitality brands (for example numastays.com).
 
 Read the project's brand and design files first (BRAND.md, DESIGN.md, tokens, theme.json). Never invent a palette, typeface or tone that the brand already defines. If the project has brand-specific notes for this skill, read them too.
-
-Site-wide system (nav, transitions, preloader, cursor, page audits): [`designer-website`](../designer-website). Strategy, hierarchy, colour, type and polish: [`kolejain-website-craft`](../kolejain-website-craft). Default-cluster ban list: [`anti-vibe-ui`](../anti-vibe-ui).
 
 ## 1. Why great UI/UX works (principles to design from)
 
@@ -62,229 +61,28 @@ Default: tier 1 for structure plus tier 2 for the wow object. Use tier 4 only wh
 
 ## 4. Tech recipes
 
-All recipes assume:
+Code and per-recipe rules: [references/recipes.md](references/recipes.md). Open it once the tier is chosen, and read only the recipe you need.
 
-```js
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
-```
-
-In WordPress or plain HTML, vendor the files under the theme (for example `assets/lib/gsap/`) and enqueue them in the footer with `defer`, only on the template that needs them.
-
-### 4.1 Pinned, scrubbed chapter (the Apple pattern)
-
-```html
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero__stage">
-    <div class="hero__scene"></div>
-    <h1 id="hero-title" class="hero__title">Headline</h1>
-    <p class="beat" data-beat="1">First beat</p>
-    <p class="beat" data-beat="2">Second beat</p>
-    <a class="hero__cta" href="#search">Search</a>
-  </div>
-</section>
-```
-
-```js
-const mm = gsap.matchMedia();
-mm.add({
-  motion: "(prefers-reduced-motion: no-preference)",
-  desktop: "(min-width: 768px)",
-}, (ctx) => {
-  const { motion, desktop } = ctx.conditions;
-  if (!motion) return; // reduced motion: static layout from CSS
-  const tl = gsap.timeline({
-    defaults: { ease: "none" },
-    scrollTrigger: {
-      trigger: ".hero",
-      start: "top top",
-      end: desktop ? "+=200%" : "+=120%",
-      pin: ".hero__stage",
-      scrub: 0.6,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-    },
-  });
-  tl.to(".hero__scene", { scale: 1.15 }, 0)
-    .fromTo('[data-beat="1"]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.15 }, 0.1)
-    .to('[data-beat="1"]', { autoAlpha: 0, y: -24, duration: 0.15 }, 0.4)
-    .fromTo('[data-beat="2"]', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.15 }, 0.5);
-});
-```
-
-Rules: put ScrollTrigger on the timeline, never on child tweens. Use `scrub` or `toggleActions`, not both. Call `ScrollTrigger.refresh()` after fonts/images change layout (`document.fonts.ready.then(() => ScrollTrigger.refresh())`). Create triggers top to bottom. In React use `useGSAP(() => {...}, { scope: ref })` from `@gsap/react` and keep the animated part a small client component.
-
-### 4.2 Lenis smooth scroll synced with ScrollTrigger
-
-```js
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const lenis = new Lenis({ autoRaf: false, lerp: 0.1 });
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-}
-```
-
-Keep native scroll on touch devices, never hijack keyboard scrolling, keep anchor links working (`lenis.scrollTo("#search")`). Alternative: GSAP ScrollSmoother.
-
-### 4.3 Canvas image-sequence scrubbing (Apple style)
-
-Render 60 to 150 frames in Blender, export AVIF/WebP at two sizes (for example 1920 and 1080 wide). Draw the current frame to a canvas from scroll progress.
-
-```js
-const canvas = document.querySelector(".seq");
-const ctx = canvas.getContext("2d");
-const FRAMES = 120;
-const isSmall = matchMedia("(max-width: 767px)").matches;
-const src = (i) => `/media/seq/${isSmall ? "s" : "l"}/${String(i).padStart(4, "0")}.webp`;
-const images = new Array(FRAMES);
-const state = { frame: 0 };
-function load(i) {
-  if (images[i]) return images[i];
-  const img = new Image();
-  img.decoding = "async";
-  img.src = src(i + 1);
-  images[i] = img;
-  return img;
-}
-function resize() {
-  const dpr = Math.min(devicePixelRatio, 2);
-  canvas.width = canvas.clientWidth * dpr;
-  canvas.height = canvas.clientHeight * dpr;
-  render();
-}
-function render() {
-  const img = images[Math.round(state.frame)];
-  if (!img?.complete) return;
-  const s = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
-  const w = img.naturalWidth * s, h = img.naturalHeight * s;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-}
-load(0).onload = render;
-[30, 60, 90, 119].forEach(load);
-requestIdleCallback?.(() => { for (let i = 0; i < FRAMES; i++) load(i); });
-gsap.to(state, {
-  frame: FRAMES - 1, snap: "frame", ease: "none",
-  scrollTrigger: { trigger: ".seq-section", start: "top top", end: "+=250%", pin: true, scrub: 0.5 },
-  onUpdate: render,
-});
-addEventListener("resize", resize); resize();
-```
-
-Keep a real `<img>` of frame 0 in the HTML with `fetchpriority="high"` as the LCP and no-JS fallback; fade the canvas in once loaded. Budget 25 to 60 KB per frame. On save-data or slow connections, load every second frame.
-
-### 4.4 Scroll-scrubbed video
-
-Encode every frame as a keyframe: `ffmpeg -i in.mov -c:v libx264 -g 1 -crf 22 -pix_fmt yuv420p -movflags +faststart -an out.mp4`. Tween `video.currentTime` with ScrollTrigger. Test Safari and Firefox; fall back to the image sequence if seeking stutters.
-
-### 4.5 React Three Fiber: scroll-driven camera and explode view
-
-```jsx
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useGLTF, ScrollControls, useScroll, Environment } from "@react-three/drei";
-import * as THREE from "three";
-import { useMemo } from "react";
-
-function Building() {
-  const { scene } = useGLTF("/models/building.glb");
-  const scroll = useScroll();
-  const parts = useMemo(() => {
-    const center = new THREE.Box3().setFromObject(scene).getCenter(new THREE.Vector3());
-    return scene.children.map((m) => ({ m, origin: m.position.clone(), dir: m.position.clone().sub(center).normalize() }));
-  }, [scene]);
-  useFrame((state, dt) => {
-    const explode = THREE.MathUtils.smootherstep(scroll.range(0.15, 0.5), 0, 1) * 3;
-    parts.forEach(({ m, origin, dir }) => m.position.copy(origin).addScaledVector(dir, explode));
-    const z = THREE.MathUtils.lerp(12, 6, scroll.range(0, 0.7));
-    state.camera.position.z = THREE.MathUtils.damp(state.camera.position.z, z, 4, dt);
-    state.camera.lookAt(0, 1, 0);
-  });
-  return <primitive object={scene} />;
-}
-
-export function Hero3D() {
-  return (
-    <Canvas dpr={[1, 1.75]} camera={{ fov: 35, position: [0, 2, 12] }}>
-      <Environment preset="city" />
-      <ScrollControls pages={3} damping={0.2}><Building /></ScrollControls>
-    </Canvas>
-  );
-}
-useGLTF.preload("/models/building.glb");
-```
-
-Alternative: keep native page scroll, drive a `progress` ref from a ScrollTrigger `onUpdate`, and read it in `useFrame`. Render on demand (`frameloop="demand"` plus `invalidate()`) when idle; pause when off screen. Vanilla Three.js or OGL is the same idea: a GSAP timeline tweens plain objects and the render loop copies them into the scene.
-
-### 4.6 SVG line drawing (cheap assembling effect)
-
-```js
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-gsap.registerPlugin(DrawSVGPlugin);
-gsap.timeline({ scrollTrigger: { trigger: ".logo-hero", start: "top top", end: "+=150%", pin: true, scrub: 0.5 } })
-  .from(".outline path", { drawSVG: 0, stagger: 0.02, ease: "none" })
-  .to(".window", { fill: "var(--primary)", stagger: { each: 0.03, from: "random" } }, "-=0.3");
-```
-
-Convert filled logo art to stroked outlines first.
-
-### 4.7 CSS scroll-driven animations (no JS)
-
-```css
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    .progress { transform-origin: 0 50%; animation: grow linear both; animation-timeline: scroll(root); }
-  }
-}
-@keyframes reveal { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: none; } }
-@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-```
-
-Safari and Firefox support is uneven, so use it for enhancements only and GSAP for critical hero choreography.
-
-### 4.8 View Transitions
-
-```css
-@view-transition { navigation: auto; }
-.card-media { view-transition-name: var(--vt); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 350ms; }
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation: none; } }
-```
-
-```js
-if (!document.startViewTransition) update(); else document.startViewTransition(() => update());
-```
-
-Use it so a card image grows into the next page's hero. Unsupported browsers navigate normally.
-
-### 4.9 Split-text reveals
-
-```js
-import { SplitText } from "gsap/SplitText";
-gsap.registerPlugin(SplitText);
-SplitText.create(".hero__title", {
-  type: "lines", mask: "lines", autoSplit: true,
-  onSplit: (self) => gsap.from(self.lines, { yPercent: 110, duration: 0.9, ease: "expo.out", stagger: 0.08 }),
-});
-```
-
-Verify the split text still reads correctly with a screen reader.
+| Recipe | Tier | Reach for it when |
+| --- | --- | --- |
+| Pinned, scrubbed chapter (the Apple pattern) | 1 | A subject holds still while copy beats change |
+| Lenis smooth scroll synced with ScrollTrigger | 1 | Scroll-linked motion looks jumpy on desktop |
+| Canvas image-sequence scrubbing (Apple style) | 2 | The wow object is pre-rendered and photoreal |
+| Scroll-scrubbed video | 3 | A long cinematic shot, frame-exact scrub not essential |
+| React Three Fiber: scroll-driven camera and explode view | 4 | The user must interact, or the scene reacts in real time |
+| SVG line drawing (cheap assembling effect) | 1 | A logo or outline assembles on scroll |
+| CSS scroll-driven animations (no JS) | 0 | Reveals and progress bars as progressive enhancement |
+| View Transitions | 0 | A card image grows into the next page's hero |
+| Split-text reveals | 1 | The headline is the second hero |
 
 ## 5. Motion craft rules
 
-- **Easing.** Entrances ease-out (`expo.out`, `power3.out`, `cubic-bezier(0.16, 1, 0.3, 1)`). Moves on screen ease-in-out. Exits quicker than entrances. Scrubbed timelines use `ease: "none"` and let `scrub` lag supply smoothness. Never ease-in for something the user is waiting for.
-- **Duration.** UI feedback 100 to 200 ms. Small transitions 200 to 350 ms. Hero entrance 600 to 1200 ms. Scrubbed chapters 100 to 300vh; under 80vh feels twitchy, over 400vh feels like a trap.
-- **Stagger.** 30 to 80 ms between siblings, total near 400 ms max. Stagger lines or words, rarely characters.
-- **Distance.** Reveal offsets 16 to 40 px or a mask reveal. Big travel only for the hero object.
-- **Springs.** For interactive things use springs (stiffness 300 to 500, damping 30 to 40, bounce 0 to 0.15). Avoid visible bounce on a serious brand.
-- **Hierarchy.** One thing leads each beat. Decide what does not move.
-- **Interruptibility.** Scrubbed motion reverses cleanly; hover animations use `overwrite: "auto"` or `quickTo`.
-- **Properties.** Animate `transform` and `opacity` (plus `clip-path` sparingly). Never animate layout properties or large box-shadows per frame.
-- **Consistency.** Define 3 to 4 named eases and durations as tokens and reuse them.
+The site-wide rules (easing, duration, stagger, distance, frequency, hierarchy, interruptibility, properties) are owned by [`designer-website`](../designer-website) section 14. Apply them, then add these hero-specific values:
+
+- **Hero entrance.** 600 to 1200 ms, ease-out (`expo.out`, `power3.out`, `cubic-bezier(0.16, 1, 0.3, 1)`).
+- **Scrub length.** 100 to 300vh per chapter. Under 80vh feels twitchy, over 400vh feels like a trap. Scrubbed timelines use `ease: "none"` and let `scrub` lag supply the smoothness.
+- **Springs.** Stiffness 300 to 500, damping 30 to 40, bounce 0 to 0.15. No visible bounce on a serious brand.
+- **Tokens.** Define 3 to 4 named eases and durations and reuse them.
 
 ## 6. Performance budgets
 
@@ -330,31 +128,11 @@ Lazy-load the 3D/sequence after the poster paints; preload only the poster; paus
 
 ## 9. References
 
-**Study these sites**
-- Apple product pages: pinned scenes, image sequences, realtime viewer with poster fallback. https://www.apple.com/iphone/
-- Lando Norris by OFF+BRAND: Webflow + GSAP ScrollTrigger + Lenis + Three.js/OGL helmet + Rive + Taxi.js transitions. https://landonorris.com/ and case study https://www.itsoffbrand.com/our-work/lando-norris
-- Numa (serviced stays): huge wordmark, full-bleed video, two-line headline, search bar in the hero. https://numastays.com/
-- Mobbin (reference library, has an MCP for agents): https://mobbin.com/
+Sites to study, docs and tutorials: [references/sources.md](references/sources.md).
 
-**Docs and tutorials**
-- GSAP ScrollTrigger: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
-- Lenis: https://lenis.darkroom.engineering
-- React Three Fiber: https://r3f.docs.pmnd.rs
-- Scroll-driven animations: https://developer.chrome.com/docs/css-ui/scroll-driven-animations and https://scroll-driven-animations.style
-- View Transitions: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
-- Apple-style sequence: https://css-tricks.com/lets-make-one-of-those-fancy-scrolling-animations-used-on-apple-product-pages/
-- Codrops cinematic 3D scroll with GSAP: https://tympanus.net/codrops/2025/11/19/how-to-build-cinematic-3d-scroll-experiences-with-gsap/
-- Apple HIG motion: https://developer.apple.com/design/human-interface-guidelines/motion
-- glTF inspection and compression: https://gltf.report
-- Video learning: Olivier Larose https://www.youtube.com/@olivierlarose1, Codegrid https://www.youtube.com/@codegrid, Three.js Journey https://threejs-journey.com
+## Related skills
 
-**Companion agent skills**
-- GSAP official: https://github.com/greensock/gsap-skills
-- Emil Kowalski design engineering and animation: https://github.com/emilkowalski/skills
-- Three.js / R3F: https://github.com/cloudai-x/threejs-skills
-- Anthropic frontend-design: https://github.com/anthropics/skills/tree/main/skills/frontend-design
-- Impeccable (critique, audit, polish): https://github.com/pbakaus/impeccable
-- Vercel web-design-guidelines: https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines
-
-**Inspiration galleries**
-Awwwards https://www.awwwards.com, Godly https://godly.website, Land-book https://land-book.com, Lapa Ninja https://www.lapa.ninja, SiteInspire https://www.siteinspire.com, Codrops https://tympanus.net/codrops/, GSAP showcase https://gsap.com/showcase/, FWA https://thefwa.com, Mobbin Sites https://mobbin.com/discover/sites/latest
+- [`designer-website`](../designer-website): the site-wide system (nav, page transitions, preloader, cursor, page audits) and the shared motion craft rules
+- [`kolejain-website-craft`](../kolejain-website-craft): strategy, hierarchy, colour, type and polish
+- [`anti-vibe-ui`](../anti-vibe-ui): the default-cluster ban list
+- [`apple-design`](../apple-design): spring and gesture physics

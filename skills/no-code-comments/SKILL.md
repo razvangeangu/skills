@@ -1,11 +1,11 @@
 ---
 name: no-code-comments
 description: >-
-  Always-on coding constraint: do not write code comments when adding or
-  editing source. Prefer clear names and structure over explanation. Use
-  whenever generating, refactoring, or reviewing code. Triggers: no comments,
-  don't comment, never write comments, code comments, uncomment, remove
-  comments, explanatory comments.
+  Use when writing, editing, refactoring or reviewing source code: do not
+  write code comments. Clear names and structure replace explanation, and a
+  comment that guards a constraint becomes a type, test or lint. Triggers: no
+  comments, don't comment, never write comments, code comments, uncomment,
+  remove comments, explanatory comments.
 ---
 
 # No code comments
@@ -22,6 +22,9 @@ banners, TODOs, or "clarifying" intent. Name things so the code stands alone.
   the obvious.
 - When editing existing files, do not add new comments. Leave existing
   comments untouched unless the user explicitly asks to remove them.
+- A comment that guards a constraint (`do not remove`, `keep in sync with`,
+  `order matters`) is a missing check. Offer the cheapest type, test or lint
+  that enforces it instead of writing the comment.
 
 ## Allowed exceptions (only these)
 
@@ -34,7 +37,6 @@ banners, TODOs, or "clarifying" intent. Name things so the code stands alone.
 
 If unsure whether something is an exception, omit the comment.
 
-## Related
+## Related skills
 
-Pairs with [`ssot-dev-loop`](../ssot-dev-loop): behavior belongs in the
-core-spec and recordings, not in inline commentary.
+- [`ssot-dev-loop`](../ssot-dev-loop): behavior belongs in the core-spec and its recordings, not in inline commentary

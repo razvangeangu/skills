@@ -1,11 +1,11 @@
 ---
 name: ssot-dev-loop
 description: >-
-  Enforces a single-source-of-truth development process: read core-spec, change
-  pure behavior first, regenerate build products, verify with parity gates, then
-  update shell UI. Use for any feature work, porting, or when the user wants AI
-  to follow a strict build process / architecture loop. Triggers: SSOT loop,
-  development process, always follow process, feature authoring, change
+  Use when doing feature work, porting, or any change to behavior or
+  architecture in a repo with a core-spec, or when the user wants a strict
+  build process: read the spec, change pure behavior first, regenerate build
+  products, verify with parity gates, then update shell UI. Triggers: SSOT
+  loop, development process, always follow process, feature authoring, change
   behavior, port feature, reducer first, core before UI.
 ---
 
@@ -33,8 +33,8 @@ SSOT loop:
 ### 0. Orient
 
 1. Open `AGENTS.md` if present — follow its SoT map. (If a harness only
-   loads a vendor-named file, that file should be a symlink to `AGENTS.md`;
-   see this repo's `ports/README.md`.)
+   loads a vendor-named file, that file should be a symlink to `AGENTS.md`,
+   never a second copy.)
 2. Locate the feature's one-pager, fixtures, and core package
    (`tools/<cli> scope <path>` when the project has a scope verb).
 3. If no parity layout exists yet, propose adopting [`core-spec`](../core-spec)

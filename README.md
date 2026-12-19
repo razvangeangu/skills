@@ -67,7 +67,7 @@ and unconditional on purpose.
 
 ### Website design pack
 
-`kolejain-website-craft`, `designer-website` and `creative-scroll-hero` are a matched set: taste and process, then the site-wide system, then the scroll hero. Pair them with `anti-vibe-ui`, whose ban list overlaps the craft skill's "don't look vibe-coded" checks.
+`kolejain-website-craft`, `designer-website` and `creative-scroll-hero` are a matched set: taste and process, then the site-wide system, then the scroll hero. Pair them with `anti-vibe-ui`, whose ban list overlaps the craft skill's "don't look vibe-coded" checks, and with `apple-design` for gesture and spring physics. Each keeps a short `SKILL.md` and holds its code recipes and source lists in `references/`. They link into each other's files, so install the pack together.
 
 ### SSOT / parity pack
 
@@ -110,8 +110,10 @@ a vendor-named file, symlink it to `AGENTS.md` — do not duplicate content.
 ## Contributing
 
 Adding a skill or improving one? See [CONTRIBUTING.md](CONTRIBUTING.md) for
-the format conventions and a pre-PR checklist. A GitHub Action lints every
-`SKILL.md`'s frontmatter on push and PR.
+the shared skill shape and the authoring rules. The conventions are enforced
+by `python3 scripts/lint-skills.py` (frontmatter, description shape, size
+budget, cross-skill links, broken links, this README's table), which a GitHub
+Action runs on push and PR.
 
 ## License
 

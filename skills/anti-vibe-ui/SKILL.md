@@ -1,19 +1,19 @@
 ---
 name: anti-vibe-ui
 description: >-
-  Constrains and audits UI against the consensus AI-slop fingerprint (vibe-coded
-  aesthetics). Use when building or polishing landing pages, marketing UI, or
-  product chrome; when the user mentions vibe-coded, AI slop, anti-AI design,
-  generic SaaS look, or asks to make a screen look less AI-generated. Companion
-  to frontend-design: that skill picks a distinctive direction; this one kills
-  default clusters and runs a pre-ship checklist.
+  Use when building, polishing or auditing landing pages, marketing UI or
+  product chrome that must not look AI-generated: a ban list and audit
+  checklist against the consensus AI-slop fingerprint (vibe-coded aesthetics).
+  It kills default clusters, it does not pick the direction. Triggers:
+  vibe-coded, AI slop, anti-AI design, generic SaaS look, looks AI-generated,
+  gradient hero, three feature cards, UI audit, pre-ship checklist.
 ---
 
 # Anti-vibe UI
 
 Stop shipping the statistical median of Tailwind + shadcn + Lucide + Framer demos. **Stack signs, never single ones**: one of Inter, Lucide, soft radius, or a purple brand color is fine; many unchosen defaults together is the fingerprint.
 
-Companion to **frontend-design** (distinctive direction). This skill is the ban list + audit.
+This skill is the ban list and the audit. Picking a distinctive direction is a separate job: an external `frontend-design` skill when one is installed, otherwise [`kolejain-website-craft`](../kolejain-website-craft).
 
 For the full catalog and false positives, read [reference.md](reference.md).
 
@@ -30,11 +30,11 @@ Before writing UI:
 1. Name the subject, audience, and the page’s one job.
 2. Pick a visual direction that is not a known default cluster (see Hard bans and Second-wave defaults below).
 3. Prefer real product UI, photography, or subject materials over decorative blobs.
-4. After drafting, run the Audit checklist mentally and cut anything that only exists because models always emit it.
+4. After drafting, run the Audit below and cut anything that only exists because models always emit it.
 
 ### Audit
 
-Score an existing screen or diff. Report with this template:
+Score the rendered screen: take screenshots at a mobile and a desktop width when a browser tool is available, and fall back to the diff only when none is. Report with this template:
 
 ```markdown
 ## Anti-vibe audit
@@ -108,9 +108,10 @@ Models fled purple into new medians. Do not “fix” purple by landing on these
 - No invented customers, counts, SOC badges, or press logos
 - If you lack proof, cut the trust section rather than fabricating one
 
-## Relationship to other skills
+## Related skills
 
-- **frontend-design**: choose a distinctive direction and signature; then pass this checklist
-- **kolejain-website-craft**: marketing-site craft. Its §8 "don't look vibe-coded" tests overlap this ban list. Use both. **designer-website** and **creative-scroll-hero** cover the site system and the scroll hero after a direction exists.
-- **nextjs-design-system / nextjs-i18n / nextjs-app-router-composition** (web) and **expo-shadcn-design-system / expo-i18n / expo-router-composition** (mobile): win on stack and structure; this skill only strips vibe tells that those skills do not already own
-- **copy-style**: align; never reintroduce em dashes or the Oxford comma in user-facing English
+- [`kolejain-website-craft`](../kolejain-website-craft): marketing-site craft. Its section 8 product-thinking tells complement this visual ban list. Run both.
+- [`designer-website`](../designer-website) and [`creative-scroll-hero`](../creative-scroll-hero): the site system and the scroll hero, after a direction exists
+- [`nextjs-design-system`](../nextjs-design-system), [`nextjs-i18n`](../nextjs-i18n), [`nextjs-app-router-composition`](../nextjs-app-router-composition) (web) and [`expo-shadcn-design-system`](../expo-shadcn-design-system), [`expo-i18n`](../expo-i18n), [`expo-router-composition`](../expo-router-composition) (mobile): they win on stack and structure. This skill only strips the vibe tells they do not already own.
+- [`copy-style`](../copy-style): never reintroduce em dashes or the Oxford comma in user-facing English
+- External `frontend-design` skill, when installed: choose the direction and signature there, then pass this checklist
