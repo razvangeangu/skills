@@ -99,9 +99,8 @@ i18n navigation module) over the raw `next/link`.
 7. **What stays out of `messages/`** — non-display constants are fine as
    code: URLs, enum/internal identifiers, route paths, design tokens,
    technical config. If a string is ever shown to the user, move it to
-   messages. Route-scoped non-copy config belongs in `(constants)/`, not
-   message files (see
-   [`nextjs-app-router-composition`](../nextjs-app-router-composition)).
+   messages. Feature-scoped non-copy config belongs in the feature folder, not
+   message files (see [`feature-folders`](../feature-folders)).
 
 8. **Metadata and titles** — use `getTranslations` in `generateMetadata` so
    titles and descriptions stay translatable, rather than hard-coding meta
@@ -135,7 +134,7 @@ hard-coded string fails the check instead of relying on this review.
 
 ## Related skills
 
-- [`nextjs-app-router-composition`](../nextjs-app-router-composition): copy lives in components and screens, not as string literals in `(constants)/`
+- [`nextjs-app-router-composition`](../nextjs-app-router-composition): copy lives in page and section components, not route files
 - [`nextjs-design-system`](../nextjs-design-system): visual primitives, still no hard-coded user-facing strings
 - [`copy-style`](../copy-style): no Oxford comma and no em dash in user-facing copy
 - [`expo-i18n`](../expo-i18n): the same concern with react-i18next

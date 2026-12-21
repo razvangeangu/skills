@@ -67,7 +67,7 @@ delight — without slowing tasks or fighting existing primitives.
    the same node.
 
 6. **Consistency** — reuse a small set of shared variants/transition objects
-   (e.g. a colocated `(constants)/motion.ts`) instead of one-off magic
+   (e.g. one shared `lib/motion.ts`) instead of one-off magic
    numbers scattered across files.
 
 ## Theme & tokens
@@ -120,8 +120,8 @@ through the shared token classes.
    project patterns (`cn()`, `cva` variants, accessibility) and keep
    behavior accessible (labels, focus rings, disabled states).
 
-5. **New feature UI** — colocate route-specific pieces under the route per
-   [`nextjs-app-router-composition`](../nextjs-app-router-composition). Keep shared chrome in the app's
+5. **New feature UI** — put page-specific pieces in `src/features/<feature>/` per
+   [`feature-folders`](../feature-folders). Keep shared chrome in the app's
    `src/components/`; keep primitives in the shared UI package.
 
 ## Tailwind usage
@@ -140,7 +140,7 @@ on. Run the app's typecheck and lint before calling it done.
 ## Related skills
 
 - [`nextjs-i18n`](../nextjs-i18n): every user-visible string goes through the i18n setup, never hard-coded
-- [`nextjs-app-router-composition`](../nextjs-app-router-composition): feature sections belong in `(components)/`, `page.tsx` stays thin
+- [`nextjs-app-router-composition`](../nextjs-app-router-composition): `page.tsx` stays thin and renders a page from `features/`
 - [`apple-design`](../apple-design): physics for gesture-driven motion
 - [`anti-vibe-ui`](../anti-vibe-ui): audit against unmodified-default chrome
 - [`expo-shadcn-design-system`](../expo-shadcn-design-system): the same concern on React Native

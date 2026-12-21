@@ -1,7 +1,7 @@
 # skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Skill count](https://img.shields.io/badge/skills-20-blue)
+![Skill count](https://img.shields.io/badge/skills-22-blue)
 [![Lint](https://github.com/razvangeangu/skills/actions/workflows/lint.yml/badge.svg)](https://github.com/razvangeangu/skills/actions/workflows/lint.yml)
 
 A personal, portable library of agent skills — conventions and workflows worth
@@ -56,10 +56,12 @@ and unconditional on purpose.
 | [`ssot-dev-loop`](skills/ssot-dev-loop) | Mandatory process: core before UI, regenerate products, verify, then shell |
 | [`parity-gates`](skills/parity-gates) | Local=CI verification; drift / empty-test / build-product discipline |
 | [`feature-boundary`](skills/feature-boundary) | Strict core vs shell package rules (pure reducer, ports, no UI in core) |
-| [`nextjs-app-router-composition`](skills/nextjs-app-router-composition) | Colocated route groups — `(components)`, `(hooks)`, `(constants)` — for thin App Router pages |
+| [`feature-folders`](skills/feature-folders) | Feature-first `src/features/` layout, layer order and a lint rule that enforces it |
+| [`nextjs-app-router-composition`](skills/nextjs-app-router-composition) | Thin `page.tsx`/`layout.tsx`: data, metadata, server/client line; pages from `features/` |
 | [`nextjs-design-system`](skills/nextjs-design-system) | Tailwind + shadcn-based UI conventions, tokens, motion |
 | [`nextjs-i18n`](skills/nextjs-i18n) | next-intl conventions for translatable copy |
-| [`expo-router-composition`](skills/expo-router-composition) | Colocated components + `@/` imports for thin Expo Router screens |
+| [`expo-router-composition`](skills/expo-router-composition) | Thin Expo Router routes and layouts, screens from `features/`, `@/` imports |
+| [`tanstack-start-composition`](skills/tanstack-start-composition) | Thin TanStack Start file routes: head, loaders, pages from `features/` |
 | [`expo-i18n`](skills/expo-i18n) | react-i18next conventions for translatable copy |
 | [`expo-shadcn-design-system`](skills/expo-shadcn-design-system) | Porting shadcn/ui components to React Native |
 | [`expo-mobile-distribution`](skills/expo-mobile-distribution) | EAS build + Fastlane/eas submit → TestFlight/Play |
@@ -80,10 +82,12 @@ reducer-first / parity-corpus patterns; follow a project's own `AGENTS.md` +
 
 The `nextjs-*` and `expo-*` skills are deliberately parallel by concern
 (composition / i18n / design-system) rather than merged — same naming
-convention, separate files, because the underlying mechanics (route groups
-vs plain folders, next-intl vs react-i18next, web shadcn vs RN-ported
-shadcn) diverge enough that one branching doc would be worse than two clear
-ones.
+convention, separate files, because the underlying mechanics (route file
+conventions, next-intl vs react-i18next, web shadcn vs RN-ported shadcn)
+diverge enough that one branching doc would be worse than two clear ones.
+The folder layout itself is router-agnostic and lives once in
+`feature-folders`; each `*-composition` skill covers only what its router's
+route files keep.
 
 ## Using a skill elsewhere
 
