@@ -13,7 +13,7 @@ const ALIAS = /^@\/(.+)$/;
 const ROUTE_ROOTS = new Set(['app', 'routes']);
 
 function locate(pathInSrc: string): Location {
-  const [root, second] = pathInSrc.split('/');
+  const [root = '', second] = pathInSrc.split('/');
   if (second === undefined) return { layer: 'entry' };
   if (ROUTE_ROOTS.has(root)) return { layer: 'route' };
   if (root === 'features') return { layer: 'feature', feature: second };
