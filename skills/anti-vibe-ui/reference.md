@@ -40,6 +40,10 @@ Ban the reflex, not the tool. Justify against the brief or skip.
 | **Lucide** as the icon set | Weak alone; library ≠ fingerprint | Project stacks standardize on it; ban decorative Lucide-five overuse |
 | Soft **corner radius** as a token | Weak alone | Fine as design token; bad when every surface is `rounded-2xl` |
 | Soft **`rounded-2xl` + `shadow-md` on every surface** | Strong combo with equal cards | One elevated surface, flat elsewhere |
+| Wrapping **every content block in a bordered card** instead of using spacing and type hierarchy | Chrome replaces spacing and type hierarchy | Cards are fine for actual discrete objects such as products or listings |
+| **Uppercase eyebrow kickers** stacked over every section heading | Section labels become wallpaper | One eyebrow on a key section is fine |
+| **Interpunct / middle-dot** metadata chains (`A · B · C`) used as hero or subhead filler | Decorative chain stands in for a real subhead | Interpuncts are fine in real metadata such as bylines |
+| LLM copy tics: **staccato two-word headline fragments** (“One gateway. Every agent.”) and hollow prestige filler (“quiet”, “real”) | Template cadence instead of a specific claim | A deliberate brand voice can use short fragments sparingly |
 | **Hover animations** generally | Weak alone | Purposeful feedback; kill uniform card scale |
 | **Checkmark bullets** as only list pattern | Pricing/feature filler | Real feature lists with varied structure |
 | **Bento grids** as default decoration | Rising AI default | Asymmetric, content-led mosaic |
@@ -65,6 +69,8 @@ Models fled purple into new medians. Do not “fix” purple by landing here wit
 | Emerald (`#10B981`) as automatic “not purple” accent | Fallback hue swap |
 | Hero formula: eyebrow pill + huge H1 + dual CTA (“Get started” / “Learn more”) | Structure without thesis |
 | Decorative `01 / 02 / 03` markers | OK only when order is real information |
+| **One italicized emphasis word** in every headline (“Ship from the *shell*.”) | Reflex emphasis on one word in every headline. Italic emphasis is fine when it is a real typographic system |
+| Decorative **pulsing green “live” status dots** on static pages (OK for real live telemetry) | Fake live cue on a static page. Green dots are fine for genuine live status |
 | Logo soup / fabricated “Trusted by” | Vague or fake logos |
 | Implausible animated **stat counters** | Fake social proof |
 

@@ -75,6 +75,10 @@ Score the rendered screen: take screenshots at a mobile and a desktop width when
 - Exactly **three pricing tiers** with middle “Most Popular” + checkmark filler
 - Checkmark bullets as the only list pattern
 - Soft **`rounded-2xl` + `shadow-md`** on every surface
+- Wrapping **every content block in a bordered card** instead of using spacing and type hierarchy
+- **Uppercase eyebrow kickers** stacked over every section heading
+- **Interpunct / middle-dot** metadata chains (`A · B · C`) used as hero or subhead filler
+- LLM copy tics: **staccato two-word headline fragments** (“One gateway. Every agent.”) and hollow prestige filler (“quiet”, “real”)
 - Hover animation for its own sake
 - Decorative animated arrows
 - Pastel / timid even-weight palettes with no committed accent
@@ -90,6 +94,8 @@ Models fled purple into new medians. Do not “fix” purple by landing on these
 - Emerald (`#10B981`) as the automatic “not purple” accent
 - Hero formula: eyebrow pill + huge H1 + dual CTA (“Get started” / “Learn more”)
 - Decorative `01 / 02 / 03` markers
+- **One italicized emphasis word** in every headline (“Ship from the *shell*.”)
+- Decorative **pulsing green “live” status dots** on static pages (OK for real live telemetry)
 - Logo soup / fabricated “Trusted by”
 - Implausible animated stat counters
 
