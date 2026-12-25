@@ -264,6 +264,6 @@ Model sites, docs, companion agent skills, learning channels and inspiration gal
 ## Related skills
 
 - [`creative-scroll-hero`](../creative-scroll-hero): load it for the hero or any scroll-driven story
-- [`kolejain-website-craft`](../kolejain-website-craft): upstream taste, hierarchy, colour, type and the "don't look vibe-coded" checks
+- [`ui-ux-craft`](../ui-ux-craft): upstream taste, hierarchy, colour, type and the "don't look vibe-coded" checks
 - [`anti-vibe-ui`](../anti-vibe-ui): the default AI-slop ban list
 - [`apple-design`](../apple-design): spring and gesture physics for anything the user drags

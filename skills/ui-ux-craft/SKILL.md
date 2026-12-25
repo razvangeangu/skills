@@ -1,18 +1,19 @@
 ---
-name: kolejain-website-craft
+name: ui-ux-craft
 description: >-
-  Use when designing or building a marketing site, landing page or portfolio
-  that must look professional and not AI-generated: strategy, hierarchy, colour,
-  type, layout, motion, AI-assisted build workflow, accessibility/performance
-  and a polish checklist, distilled from Kole Jain's UI/UX channel plus 25 top
-  web-design videos. Sits upstream of designer-website and creative-scroll-hero.
-  Triggers: website craft, landing page, marketing site, portfolio, hierarchy,
-  type scale, colour system, polish checklist, not vibe-coded, Kole Jain.
+  Use when designing, building or reviewing a website, landing page, portfolio
+  or app UI/form that must feel professional, fast and not AI-generated:
+  strategy, hierarchy, colour, type, layout, motion, UX laws (Postel, Doherty,
+  Fitts, Hick, Jakob...), AI-assisted build workflow, accessibility/performance
+  and a polish checklist. Triggers: ui-ux-craft, website craft, landing page,
+  marketing site, portfolio, app UI, forms, UX laws, Postel's Law, Fitts's Law,
+  hierarchy, type scale, colour system, polish checklist, not vibe-coded,
+  Kole Jain.
 ---
 
-# Website craft (Kole Jain + 25 external videos)
+# UI/UX craft (websites and apps)
 
-Opinionated end-to-end process for "the best website ever". Sources: all 54 @kolejain videos plus 25 videos by other creators (see [references/sources.md](references/sources.md)). Deep detail, numbers and per-video notes: [references/techniques.md](references/techniques.md). Channel overview: [references/channel-summary.md](references/channel-summary.md).
+Opinionated end-to-end process for "the best website ever". Sources: all 54 @kolejain videos plus 25 videos by other creators (see [references/sources.md](references/sources.md)). Deep detail, numbers and per-video notes: [references/techniques.md](references/techniques.md). Channel overview: [references/channel-summary.md](references/channel-summary.md). UX laws for product UI, forms and flows: section 3b and [references/ux-laws.md](references/ux-laws.md).
 
 Convention: `[Kole: x]` / `[Creator: x]` = idea comes from that video (tag key in [references/sources.md](references/sources.md)). **(+)** = my addition from well-known practice, not from the transcripts. Transcripts are auto-captions; numbers are quoted as spoken.
 
@@ -33,25 +34,7 @@ Typical order: sections 1 to 6 here, then [`designer-website`](../designer-websi
 12. **Check your own work in the browser at breakpoints** (screenshots, dark mode, reduced motion) before calling it done. [Creator: Codex; Creator: Three.js w/ Claude]
 
 ## 2. Process (start to finish)
-**Phase A - Brief (30-60 min)**
-- Write: audience, single primary action, 3 adjectives for the feeling, proof you have (logos, numbers, testimonials), assets you can use (logo, photos, video, copy). Gather assets first. [Creator: Claude Code workflow; Creator: Awwwards portfolio "identify the main goal"]
-- Don't wait for a perfect process: ship a solution-first prototype in code and judge by feel; the old step-by-step design process no longer guarantees good work. [Creator: Jenny Wen]
-- Decide the price/complexity tier honestly (template vs custom-brand vs systems-level): what separates tiers is brand strategy, copy, custom interactions, conversion thinking, CMS, performance, accessibility audit and integrations. [Creator: $500 vs $5k vs $50k]
-- Client work? Discovery call, signed contract + first payment before design, one revision per phase, present walkthroughs (don't just send a URL). [Creator: Web design process]
-
-**Phase B - Reference & identity**
-- Collect 5-10 references (Awwwards, Mobbin, Dribbble, Godly-type galleries (+)). Annotate each: spacing, hierarchy, what's grouped with what, how it moves. [Kole: 10 minutes]
-- Build a mood board and write the visual identity as vocabulary (e.g. "parallax", "bento", "marquee", "noise", "mesh gradient", "progressive blur") because you can only prompt for what you can name. [Creator: Three.js w/ Claude; Creator: 7 levels]
-- Pull palette from the imagery (earthy images -> earthy palette), 2-3 accent colours max, mix one serif for personality if the product warrants it. "None of this came from a formula." [Kole: 10 minutes]
-
-**Phase C - Structure**
-- Wireframe first; if the wireframe is boring the page stays boring. Mix 1/2/3-column rows, full-bleed bands, cards. [Kole: Awful to amazing]
-- Section order for a product/landing page: hero with a live or visual proof of the product -> logo strip -> how it works (big images, little text) -> features (full-screen tabs / bento) -> testimonials/social proof -> pricing/CTA -> footer. [Kole: 10 minutes; Kole: 7 layouts from 50 companies]
-- Run the 5-second scroll test: could someone get the idea scrolling for 5 seconds? [Kole: Captivating UI sections]
-
-**Phase D - Visual design** (rules in §3-§5), prototype in Figma or directly in code; prototype animations before coding them. [Kole: Loading animations]
-
-**Phase E - Build** (§7 tooling + §8 AI workflow), then **Phase F - Polish & QA** (§9-§11).
+Brief, references and identity, structure, visual design, build, then polish and QA. Full phases: [references/process.md](references/process.md).
 
 ## 3. Design principles (hierarchy, spacing, layout)
 - **Hierarchy tools**: size, weight, colour, position, spacing. Use weight+colour, not only size: max **2 font weights** (separate by at least one weight step) and **2 text colours** - primary plus the same colour at ~45-70% opacity. [Kole: 8 hacks] Same size with 55% opacity already reads as secondary. [Kole: 10 minutes]
@@ -66,6 +49,24 @@ Typical order: sections 1 to 6 here, then [`designer-website`](../designer-websi
 - **Avoid**: stacked full-screen-image sections copied from Tesla (lazy); over-large whitespace that disjoints a page; sticky sideways text that distracts. [Kole: Fisker redesign]
 - **Swiss/grid minimalism** is a safe premium baseline: strict grid, one neutral sans, only what's necessary, nav that doesn't make people dig. [Creator: Swiss web design]
 - Prefer **"Load more" over infinite scroll** so the footer stays reachable. [Kole: Think like a genius designer]
+
+## 3b. UX laws for fast, effortless apps and forms (+)
+Well-known UX laws (lawsofux.com canon), not from the video transcripts. Apply to product UI, forms and flows as much as to marketing pages. Examples and checks per law: `references/ux-laws.md`.
+- **Postel's Law**: be liberal in what you accept, strict in what you output. Accept phone numbers, dates, card numbers with spaces/dashes/any case, then normalise; never reject input you could have cleaned.
+- **Doherty Threshold**: respond within ~400 ms or it feels slow. Optimistic UI, instant press states, skeletons for >400 ms, progress for >2 s, background work for the rest.
+- **Fitts's Law**: time to hit a target depends on its size and distance. Big primary buttons near the thumb or cursor, ≥44×44 px touch targets, enough gap between destructive and safe actions.
+- **Hick's Law**: more choices, slower decisions. Cut options, recommend a default, progressive disclosure, split long forms into steps.
+- **Jakob's Law**: users expect your product to work like the ones they already use. Keep standard patterns (nav, cart, search, form controls); innovate in content, not in conventions.
+- **Miller's Law / chunking**: working memory holds ~7±2 items. Chunk codes and numbers (`1234 5678`), group fields, keep menus short.
+- **Tesler's Law**: every system has irreducible complexity; the product should absorb it, not the user. Smart defaults, autofill, inferring country/city from postcode.
+- **Goal-Gradient Effect**: people speed up as they near the goal. Show progress, count completed steps, pre-complete the first step.
+- **Zeigarnik Effect**: unfinished tasks stick in memory. Visible checklists and "2 of 5 done" onboarding; save drafts and let users resume.
+- **Peak-End Rule**: experiences are judged by their peak and their end. Make the success state and the best moment delightful; make errors kind.
+- **Von Restorff Effect**: the different thing gets remembered. One highlighted CTA or plan per view; don't make everything stand out.
+- **Serial Position Effect**: first and last items are remembered best. Put key nav items at the ends; put the key fact first in lists.
+- **Aesthetic-Usability Effect**: attractive UI is perceived as easier and forgiven more, so polish matters, but it can hide usability bugs in testing.
+- **Law of Common Region / Proximity / Similarity**: things in one bordered area, close together or looking alike read as a group (see §3 Grouping).
+- **Occam's Razor / Pareto**: remove anything that doesn't earn its place; optimise the 20% of flows that 80% of users hit.
 
 ## 4. Colour
 - Product/marketing UI is **mostly neutrals**, not 60-30-10: Vercel ~90% black, 8% white, 2% red. Four layers: (1) neutral foundation (≈4 background levels, 1-2 strokes, ~3 text shades), (2) brand ramp (use 500/600 as main in light; hover one step darker; in dark mode 300/400 main), (3) semantic (success/error/warning - destructive is always red even for a purple brand), (4) data/chart colours via OKLCH stepping hue ~25-30°. [Kole: 60-30-10]

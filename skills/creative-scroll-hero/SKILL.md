@@ -133,6 +133,6 @@ Sites to study, docs and tutorials: [references/sources.md](references/sources.m
 ## Related skills
 
 - [`designer-website`](../designer-website): the site-wide system (nav, page transitions, preloader, cursor, page audits) and the shared motion craft rules
-- [`kolejain-website-craft`](../kolejain-website-craft): strategy, hierarchy, colour, type and polish
+- [`ui-ux-craft`](../ui-ux-craft): strategy, hierarchy, colour, type and polish
 - [`anti-vibe-ui`](../anti-vibe-ui): the default-cluster ban list
 - [`apple-design`](../apple-design): spring and gesture physics
