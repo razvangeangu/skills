@@ -49,7 +49,7 @@ and unconditional on purpose.
 | [`no-code-comments`](skills/no-code-comments) | Never write explanatory code comments; prefer clear names |
 | [`anti-vibe-ui`](skills/anti-vibe-ui) | Ban list + audit checklist against the AI-slop UI fingerprint |
 | [`apple-design`](skills/apple-design) | Fluid, physical interface motion translated from Apple design talks to the web |
-| [`kolejain-website-craft`](skills/kolejain-website-craft) | Marketing-site craft: strategy, hierarchy, colour, type, motion and a polish checklist |
+| [`ui-ux-craft`](skills/ui-ux-craft) | UI/UX craft for websites and apps: strategy, hierarchy, colour, type, motion, UX laws and a polish checklist |
 | [`designer-website`](skills/designer-website) | Site-wide system for award-level marketing sites: nav, transitions, preloaders, page audits |
 | [`creative-scroll-hero`](skills/creative-scroll-hero) | Scroll-driven and 3D hero recipes: GSAP, Lenis, canvas sequences, R3F |
 | [`core-spec`](skills/core-spec) | Language-neutral SSOT: one-pagers, schemas, golden behavior recordings, manifest |
@@ -69,7 +69,7 @@ and unconditional on purpose.
 
 ### Website design pack
 
-`kolejain-website-craft`, `designer-website` and `creative-scroll-hero` are a matched set: taste and process, then the site-wide system, then the scroll hero. Pair them with `anti-vibe-ui`, whose ban list overlaps the craft skill's "don't look vibe-coded" checks, and with `apple-design` for gesture and spring physics. Each keeps a short `SKILL.md` and holds its code recipes and source lists in `references/`. They link into each other's files, so install the pack together.
+`ui-ux-craft`, `designer-website` and `creative-scroll-hero` are a matched set: taste and process, then the site-wide system, then the scroll hero. Pair them with `anti-vibe-ui`, whose ban list overlaps the craft skill's "don't look vibe-coded" checks, and with `apple-design` for gesture and spring physics. Each keeps a short `SKILL.md` and holds its code recipes and source lists in `references/`. They link into each other's files, so install the pack together.
 
 ### SSOT / parity pack
 

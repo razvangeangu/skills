@@ -13,7 +13,7 @@ description: >-
 
 Stop shipping the statistical median of Tailwind + shadcn + Lucide + Framer demos. **Stack signs, never single ones**: one of Inter, Lucide, soft radius, or a purple brand color is fine; many unchosen defaults together is the fingerprint.
 
-This skill is the ban list and the audit. Picking a distinctive direction is a separate job: an external `frontend-design` skill when one is installed, otherwise [`kolejain-website-craft`](../kolejain-website-craft).
+This skill is the ban list and the audit. Picking a distinctive direction is a separate job: an external `frontend-design` skill when one is installed, otherwise [`ui-ux-craft`](../ui-ux-craft).
 
 For the full catalog and false positives, read [reference.md](reference.md).
 
@@ -116,7 +116,7 @@ Models fled purple into new medians. Do not “fix” purple by landing on these
 
 ## Related skills
 
-- [`kolejain-website-craft`](../kolejain-website-craft): marketing-site craft. Its section 8 product-thinking tells complement this visual ban list. Run both.
+- [`ui-ux-craft`](../ui-ux-craft): UI/UX craft for websites and apps. Its section 8 product-thinking tells complement this visual ban list. Run both.
 - [`designer-website`](../designer-website) and [`creative-scroll-hero`](../creative-scroll-hero): the site system and the scroll hero, after a direction exists
 - [`nextjs-design-system`](../nextjs-design-system), [`nextjs-i18n`](../nextjs-i18n), [`nextjs-app-router-composition`](../nextjs-app-router-composition) (web) and [`expo-shadcn-design-system`](../expo-shadcn-design-system), [`expo-i18n`](../expo-i18n), [`expo-router-composition`](../expo-router-composition) (mobile): they win on stack and structure. This skill only strips the vibe tells they do not already own.
 - [`copy-style`](../copy-style): never reintroduce em dashes or the Oxford comma in user-facing English
