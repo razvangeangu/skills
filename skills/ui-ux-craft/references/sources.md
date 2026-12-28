@@ -63,7 +63,7 @@ Distilled from YouTube auto-captions. Verbatim transcript files are not included
 
 No Shorts or live streams exist on the channel (those tabs returned 0 items).
 
-## B. External: 25 videos by other creators used in the skill
+## B. External: 26 videos by other creators used in the skill
 
 | Title | Creator | Views | Uploaded | URL |
 |---|---|---|---|---|
@@ -71,6 +71,7 @@ No Shorts or live streams exist on the channel (those tabs returned 0 items).
 | The ULTIMATE Guide To Typography For Beginners | DesignSpo | 1,413,910 | 2024-08-06 | https://www.youtube.com/watch?v=AXpxZMRM1EY |
 | The EASY way to build a beautiful website with Claude Code (full workflow) | Create a Pro Website | 1,373,297 | 2026-07-02 | https://www.youtube.com/watch?v=fDTwHIKltpc |
 | The Easy Way to Design Top Tier Websites | Sajid | 1,338,544 | 2024-07-10 | https://www.youtube.com/watch?v=qyomWr_C_jA |
+| The UX Psychology Behind Apps People Can't Stop Using | uxpeak | 726,630 | 2026-07-02 | https://www.youtube.com/watch?v=2TlIg3VokY8 |
 | this website is insane (stack explained) | Syntax and Wes Bos | 655,097 | 2025-10-23 | https://www.youtube.com/watch?v=HzL65tTeANs |
 | Give Me 7 Minutes & Your Web Design Skills Will Take Off | Self-Made Web Designer | 580,233 | 2025-02-13 | https://www.youtube.com/watch?v=1NTKwpAVcHg |
 | Vibe Coding is a Trap (What Senior Devs See That You Don't) | DevForge | 512,370 | 2026-02-11 | https://www.youtube.com/watch?v=ya6520zh4pQ |
@@ -163,3 +164,4 @@ Maps the `[Kole: x]` and `[Creator: x]` tags used in [SKILL.md](../SKILL.md) and
 | Creator: Codex | Build beautiful frontends with OpenAI Codex (OpenAI) | https://www.youtube.com/watch?v=fK_bm84N7bs |
 | Creator: Vibe coding is a trap | Vibe Coding is a Trap (DevForge) | https://www.youtube.com/watch?v=ya6520zh4pQ |
 | Creator: Jenny Wen | The design process is dead (Hatch Conference) | https://www.youtube.com/watch?v=4u94juYwLLM |
+| Creator: uxpeak psychology | The UX Psychology Behind Apps People Can't Stop Using (uxpeak) | https://www.youtube.com/watch?v=2TlIg3VokY8 |
