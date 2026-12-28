@@ -4,16 +4,17 @@ description: >-
   Use when designing, building or reviewing a website, landing page, portfolio
   or app UI/form that must feel professional, fast and not AI-generated:
   strategy, hierarchy, colour, type, layout, motion, UX laws (Postel, Doherty,
-  Fitts, Hick, Jakob...), AI-assisted build workflow, accessibility/performance
-  and a polish checklist. Triggers: ui-ux-craft, website craft, landing page,
-  marketing site, portfolio, app UI, forms, UX laws, Postel's Law, Fitts's Law,
+  Fitts, Hick, Jakob, reciprocity, IKEA, anchoring, loss aversion...),
+  AI-assisted build workflow, accessibility/performance and a polish checklist.
+  Triggers: ui-ux-craft, website craft, landing page, marketing site, portfolio,
+  app UI, forms, UX laws, Postel's Law, Fitts's Law, reciprocity, loss aversion,
   hierarchy, type scale, colour system, polish checklist, not vibe-coded,
   Kole Jain.
 ---
 
 # UI/UX craft (websites and apps)
 
-Opinionated end-to-end process for "the best website ever". Sources: all 54 @kolejain videos plus 25 videos by other creators (see [references/sources.md](references/sources.md)). Deep detail, numbers and per-video notes: [references/techniques.md](references/techniques.md). Channel overview: [references/channel-summary.md](references/channel-summary.md). UX laws for product UI, forms and flows: section 3b and [references/ux-laws.md](references/ux-laws.md).
+Opinionated end-to-end process for "the best website ever". Sources: all 54 @kolejain videos plus 26 videos by other creators (see [references/sources.md](references/sources.md)). Deep detail: [references/techniques.md](references/techniques.md). Channel overview: [references/channel-summary.md](references/channel-summary.md). UX laws: §3b and [references/ux-laws.md](references/ux-laws.md).
 
 Convention: `[Kole: x]` / `[Creator: x]` = idea comes from that video (tag key in [references/sources.md](references/sources.md)). **(+)** = my addition from well-known practice, not from the transcripts. Transcripts are auto-captions; numbers are quoted as spoken.
 
@@ -51,7 +52,7 @@ Brief, references and identity, structure, visual design, build, then polish and
 - Prefer **"Load more" over infinite scroll** so the footer stays reachable. [Kole: Think like a genius designer]
 
 ## 3b. UX laws for fast, effortless apps and forms (+)
-Well-known UX laws (lawsofux.com canon), not from the video transcripts. Apply to product UI, forms and flows as much as to marketing pages. Examples and checks per law: `references/ux-laws.md`.
+Well-known UX laws (lawsofux.com canon) plus signup, pricing and conversion psychology. Apply to product UI, forms and flows as much as to marketing pages. Examples and checks: `references/ux-laws.md`.
 - **Postel's Law**: be liberal in what you accept, strict in what you output. Accept phone numbers, dates, card numbers with spaces/dashes/any case, then normalise; never reject input you could have cleaned.
 - **Doherty Threshold**: respond within ~400 ms or it feels slow. Optimistic UI, instant press states, skeletons for >400 ms, progress for >2 s, background work for the rest.
 - **Fitts's Law**: time to hit a target depends on its size and distance. Big primary buttons near the thumb or cursor, ≥44×44 px touch targets, enough gap between destructive and safe actions.
@@ -60,6 +61,10 @@ Well-known UX laws (lawsofux.com canon), not from the video transcripts. Apply t
 - **Miller's Law / chunking**: working memory holds ~7±2 items. Chunk codes and numbers (`1234 5678`), group fields, keep menus short.
 - **Tesler's Law**: every system has irreducible complexity; the product should absorb it, not the user. Smart defaults, autofill, inferring country/city from postcode.
 - **Goal-Gradient Effect**: people speed up as they near the goal. Show progress, count completed steps, pre-complete the first step.
+- **Reciprocity**: give real value before asking for an account, email or payment. Show a useful partial result instead of blurring it behind a signup wall, then offer to save or unlock the rest.
+- **IKEA / endowment effect**: let people choose or build something (goal, preferences, a first result) before the signup screen, so leaving means abandoning their own work. Label the button "Continue" rather than "Sign up".
+- **Contrast / anchoring**: people judge a price against what they saw just before. Don't show an add-on or plan price in isolation; place it next to the main purchase or a reference price, and only state comparisons that are true.
+- **Loss aversion, use sparingly**: losses feel stronger than equal gains, so name a real cost of not acting (for example unsaved work) only when it is true. Never use fake countdowns, fake scarcity or guilt-trip dismiss labels such as "I'll risk it".
 - **Zeigarnik Effect**: unfinished tasks stick in memory. Visible checklists and "2 of 5 done" onboarding; save drafts and let users resume.
 - **Peak-End Rule**: experiences are judged by their peak and their end. Make the success state and the best moment delightful; make errors kind.
 - **Von Restorff Effect**: the different thing gets remembered. One highlighted CTA or plan per view; don't make everything stand out.
@@ -69,14 +74,14 @@ Well-known UX laws (lawsofux.com canon), not from the video transcripts. Apply t
 - **Occam's Razor / Pareto**: remove anything that doesn't earn its place; optimise the 20% of flows that 80% of users hit.
 
 ## 4. Colour
-- Product/marketing UI is **mostly neutrals**, not 60-30-10: Vercel ~90% black, 8% white, 2% red. Four layers: (1) neutral foundation (≈4 background levels, 1-2 strokes, ~3 text shades), (2) brand ramp (use 500/600 as main in light; hover one step darker; in dark mode 300/400 main), (3) semantic (success/error/warning - destructive is always red even for a purple brand), (4) data/chart colours via OKLCH stepping hue ~25-30°. [Kole: 60-30-10]
+- Product/marketing UI is **mostly neutrals**, not 60-30-10. Four layers: neutral foundation, brand ramp, semantic colours (destructive stays red), chart colours via OKLCH hue steps ~25-30°. Detail: [references/techniques.md](references/techniques.md). [Kole: 60-30-10]
 - Dark mode: dark steps look alike, so space ramp steps ~2x further apart; **surfaces get lighter as they elevate**. [Kole: 60-30-10]
-- Don't use pure black/white as bg - tint toward the accent (dark navy like GitHub; very light orange). Tailwind trick: shade 50 for light bg, 500 for accent. Layer cards by raising brightness ~4-6 and lowering saturation ~10-20 (HSB). [Kole: 8 cheat codes]
+- Don't use pure black/white as bg; tint toward the accent. Layer cards by raising brightness and lowering saturation. [Kole: 8 cheat codes]
 - Colour has jobs: status, active state, primary action. Icons mostly need no colour. Backgrounds never bright - use a tint of the brand colour (Headspace). [Kole: 7 colour mistakes]
 - States by colour: hover = slightly lighter/brighter, active/pressed = slightly darker, disabled = desaturated. [Kole: 7 colour mistakes]
 - Contrast must pass WCAG (AA at least; AAA text where practical); don't convey meaning with colour alone. [Kole: 7 colour mistakes; Creator: Accessibility; Creator: 7 minutes]
-- Neutral palette recipe: define HSL/OKLCH vars, saturation 0, lightness steps (e.g. 5% card, 10% raised on dark), headings not at 100% lightness, muted text for the rest; Tailwind v4 uses OKLCH by default. [Creator: Sajid UI colors]
-- Don't build palettes from scratch; use generators (Coolors, UI Colors (Kole used), Realtime Colors (+)) and explore beyond saturated corner of the picker; take colours from nature/artwork. [Kole: 6 things; Creator: 5 skills]
+- Neutral palette: HSL/OKLCH vars, lightness steps, muted secondary text; Tailwind v4 uses OKLCH. [Creator: Sajid UI colors]
+- Don't build palettes from scratch; use generators and take colours from nature or artwork. [Kole: 6 things; Creator: 5 skills]
 - Fewer colours, each with a specific job; use opacity instead of extra hues. [Creator: 5 skills]
 - Gradients: same-hue only, or none; mesh gradients + noise + fully-rounded corners = current "AI-brand" look, use deliberately. [Kole: 7 mistakes; Kole: Google AI redesign]
 - Shadows: change shadow colour to light grey and raise blur a lot, or delete the shadow. [Kole: 7 mistakes]
@@ -101,13 +106,13 @@ Well-known UX laws (lawsofux.com canon), not from the video transcripts. Apply t
 
 ## 7. Motion & interaction
 - Five types: entrance, hover/click, scroll, looped, mouse. Keep subtle; "too big or flashy" slows the site and overwhelms. [Kole: 5 trendy animations]
-- Top industry techniques (Larose): scroll tracking (progress 0-1; GSAP ScrollTrigger / Framer `useScroll`), **smooth scroll (Lenis / Locomotive)** so scroll-linked motion isn't jumpy, viewport detection (IntersectionObserver or GSAP/Framer), CSS `position: sticky` (native, bug-free), **easing sets the mood** (slow/fast/bouncy), text splitting (SplitText / SplitType - handle a11y and resize). Bonus: map() range remap, lerp in rAF, shaders. [Creator: Larose top 5]
-- Micro-interactions create "peaks" (peak-end rule): hover colour change, field confirmation, smooth transitions. [Creator: Psychology of premium] Buttons nearly always get a small animation; **scroll-jacking sparingly if ever**. [Kole: Think like a genius designer]
+- Scroll-linked motion: track scroll, smooth-scroll, detect viewport, prefer CSS sticky, ease, handle text-splitting a11y. Detail: [references/techniques.md](references/techniques.md). [Creator: Larose top 5]
+- Micro-interactions create "peaks" (peak-end rule). Buttons nearly always get a small animation; **scroll-jacking sparingly if ever**. [Creator: Psychology of premium; Kole: Think like a genius designer]
 - Parallax in the margins gives life without crazy backgrounds; entrance of an illustrated object (fly in, bob slowly). [Kole: 4 hacks]
 - Always use easing, almost never linear. [Kole: Swipe interactions]
 - Break pattern once: after the dashboard/hero, take the moment to fade UI out and bring in simple text on features. [Kole: Captivating UI sections]
-- **Performance of fancy sites**: animate `transform`/opacity, avoid drop shadows, measure with DevTools FPS meter; clip-path masks instead of SVG masks; CSS scroll-driven animations + sticky as alternatives to scroll-jacking. [Creator: Lando Norris stack]
-- 3D: product model in Three.js + GSAP ScrollTrigger + Lenis + SplitText, scrub linked to scroll progress with modular thresholds. [Creator: Codegrid 3D scroll] No-code 3D: Spline, or Blender -> exported video. [Kole: no-code 3D website]
+- **Performance of fancy sites**: animate `transform`/opacity, avoid drop shadows, measure FPS; prefer CSS scroll-driven animation + sticky over scroll-jacking. [Creator: Lando Norris stack]
+- 3D and no-code 3D recipes: [`creative-scroll-hero`](../creative-scroll-hero). [Creator: Codegrid 3D scroll; Kole: no-code 3D website]
 - Full-height background video (100vh) that complements the design tells a story - but keep file small (+). [Creator: Next level websites]
 - For code recipes -> [`creative-scroll-hero`](../creative-scroll-hero), [`designer-website`](../designer-website).
 
@@ -125,7 +130,7 @@ The build workflow the sources converge on (10 steps plus two loops): [reference
 - Asset sources and tools: see [references/techniques.md](references/techniques.md) §Resources.
 
 ## 10. Performance, SEO, accessibility (short list)
-- A11y: semantic HTML (headings for structure, not size); real `<label for>`; never positive `tabindex`; `tabindex=0` on scrollable regions; keyboard works (space/escape/arrows); no timing-dependent interactions; honour `prefers-reduced-motion` (kill/replace animation); test with Lighthouse and DevTools vision emulations (reduced contrast, colour-blind). [Creator: Accessibility]
+- A11y: semantic HTML; real `<label for>`; never positive `tabindex`; keyboard works; no timing-dependent interactions; honour `prefers-reduced-motion`; test with Lighthouse and DevTools vision emulations. [Creator: Accessibility]
 - Text splitting hurts screen readers unless handled. [Creator: Larose]
 - Performance: transform-only animation, no drop shadows, FPS meter, short preloader, compress video; check on a mid-range phone (+).
 - SEO (+ well-known practice, not in sources): one H1, descriptive titles/meta, alt text, Open Graph image, fast LCP, sitemap, structured data.
@@ -144,6 +149,7 @@ The build workflow the sources converge on (10 steps plus two loops): [reference
 - [ ] Mobile: one screen one purpose; thumb-reachable actions; bento collapses to one column. [Kole: Mobile UI; Creator: Cursor 3 ways]
 - [ ] Performance/a11y/SEO checks run; screenshots at breakpoints.
 - [ ] Trust: logos/testimonials/real numbers; present the work well (mockups, walkthrough).
+- [ ] Flows: value shown before signup or payment; users can build something before creating an account; prices shown in context; no fake urgency, scarcity or progress.
 
 ## Related skills
 

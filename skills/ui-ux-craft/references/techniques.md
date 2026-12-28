@@ -32,7 +32,7 @@ Tags: **(+)** = my addition from well-known practice, not in the transcripts. Ev
 
 **Product / vibe-code tells** - see SKILL.md §8. Extra details: arrow direction in popover shows copy-without-reason; email in popover only useful with multi-account; date pickers: calendar+typed input beats three dropdowns; modal slide onboarding explains rather than removes complexity; Wikipedia-style cross-linking; "before you prompt answer the questions this video asks".
 
-**Color videos** - see SKILL.md §4; extra: "double the distance" ramp rule for dark mode; chart colours via OKLCH hue steps 25-30; "if you need a gradient, use variations of one colour, but it's cleaner with no gradient".
+**Color videos** - see SKILL.md §4; extra: Vercel-like mix ~90% black, 8% white, 2% accent; four layers (neutral foundation with ~4 bg levels, brand ramp 500/600 in light and 300/400 in dark, semantic colours, chart OKLCH hue steps 25-30); "double the distance" ramp rule for dark mode; tint bg toward the accent rather than pure black/white; Tailwind 50/500 pairing; layer cards by +4-6 brightness and -10-20 saturation; "if you need a gradient, use variations of one colour, but it's cleaner with no gradient".
 
 **Presenting designs** - showcase (portfolio): plain/blurred-circle backgrounds, "exploding the image" where the UI bleeds off-screen, skew lightly, pop out key frame, avoid perfect grid; professional: clean mockups. AI is poor at thoughtful UIs but good at mockups; example prompt shape: device on a lived-in scene, blurred background, soft shadows, moody lighting.
 
@@ -69,6 +69,7 @@ Tags: **(+)** = my addition from well-known practice, not in the transcripts. Ev
 - **OpenAI Codex**: sketch + photo -> describe behaviours (3D globe, tooltip, travel lock screen); responsive checks with screenshots, dark mode; browser tool loop before PR.
 - **DevForge**: AI for boilerplate/tests/config; not core logic, critical paths, security; understand then implement; critically review.
 - **Jenny Wen**: design process is no longer reliable; solution-first via AI prototypes; trust practitioner judgement; attend user research regularly.
+- **uxpeak psychology**: smart defaults and goal-gradient are already in SKILL.md §3b (Tesler's Law, Goal-Gradient). Also: reciprocity (show a useful partial result before signup), IKEA/endowment (let people choose or build before the account screen; button says Continue), contrast/anchoring (never show a price alone), loss aversion used sparingly and only with a true cost. Do not fake urgency, scarcity, progress, results or reviews. Checks: [ux-laws.md](ux-laws.md).
 
 ## 3. Prompt templates (+ mine, built from the workflow above; adjust per project)
 (+) **Direction brief**: "Audience: X. Primary action: Y. Feeling: A, B, C. References: [urls/screenshots] - copy structure and spacing from ref 1, colour mood from ref 2, motion from ref 3, do not copy assets. Design system: [tokens/shadcn theme]. Typography: one family + one serif accent, scale ratio 1.25, body 150% line-height. Colour: neutral base, one brand hue, semantic colours; no emojis, no gradients except same-hue. Motion: GSAP+Lenis, ease [x], reduced-motion fallback. Provide 3 layout options for the hero before building. Ask me questions first."
