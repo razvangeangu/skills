@@ -18,6 +18,7 @@
 - Awwwards collections: https://www.awwwards.com/websites/hotel-restaurant/ , https://www.awwwards.com/websites/architecture/ , https://www.awwwards.com/websites/real-estate/
 
 **Docs and tools**
+- Brand DESIGN.md collection (named look only): https://github.com/VoltAgent/awesome-design-md and [brand reference](../../ui-ux-craft/references/brand-reference.md)
 - GSAP (free incl. SplitText, Flip): https://gsap.com/docs/v3/Plugins/ScrollTrigger/ and https://gsap.com/docs/v3/Plugins/Flip/
 - Lenis https://lenis.darkroom.engineering , Taxi.js https://taxi.js.org , Barba.js https://barba.js.org , swup https://swup.js.org
 - Cross-document View Transitions: https://developer.chrome.com/docs/web-platform/view-transitions/cross-document

@@ -34,7 +34,7 @@ Typical order: sections 1 to 6 here, then [`designer-website`](../designer-websi
 12. **Check your own work in the browser at breakpoints** (screenshots, dark mode, reduced motion) before calling it done. [Creator: Codex; Creator: Three.js w/ Claude]
 
 ## 2. Process (start to finish)
-Brief, references and identity, structure, visual design, build, then polish and QA. Full phases: [references/process.md](references/process.md).
+Brief, references and identity, structure, visual design, build, then polish and QA. Full phases: [references/process.md](references/process.md). Named look: [brand reference](references/brand-reference.md).
 
 ## 3. Design principles (hierarchy, spacing, layout)
 - **Hierarchy tools**: size, weight, colour, position, spacing. Use weight+colour, not only size: max **2 font weights** (separate by at least one weight step) and **2 text colours** - primary plus the same colour at ~45-70% opacity. [Kole: 8 hacks] Same size with 55% opacity already reads as secondary. [Kole: 10 minutes]

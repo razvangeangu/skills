@@ -9,6 +9,7 @@ Detail for section 2 of [SKILL.md](../SKILL.md). Citation tags resolve in [sourc
 - Client work? Discovery call, signed contract + first payment before design, one revision per phase, present walkthroughs (don't just send a URL). [Creator: Web design process]
 
 **Phase B - Reference & identity**
+- If the user named a reference brand or look, run [brand reference](brand-reference.md) first. Skip it when no brand is named.
 - Collect 5-10 references (Awwwards, Mobbin, Dribbble, Godly-type galleries (+)). Annotate each: spacing, hierarchy, what's grouped with what, how it moves. [Kole: 10 minutes]
 - Build a mood board and write the visual identity as vocabulary (e.g. "parallax", "bento", "marquee", "noise", "mesh gradient", "progressive blur") because you can only prompt for what you can name. [Creator: Three.js w/ Claude; Creator: 7 levels]
 - Pull palette from the imagery (earthy images -> earthy palette), 2-3 accent colours max, mix one serif for personality if the product warrants it. "None of this came from a formula." [Kole: 10 minutes]

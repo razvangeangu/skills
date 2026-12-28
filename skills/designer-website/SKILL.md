@@ -34,7 +34,7 @@ Before anything, read the project's brand and design files (BRAND.md, DESIGN.md,
 ## 2. Workflow
 
 1. **Brief and audit.** One sentence for the brand, primary actions per page, sitemap, stack and who edits content. Screenshot every current template at 375, 768 and 1440 px.
-2. **References.** 8 to 12 sites (Awwwards, Godly, Land-book, Mobbin Sites, Codrops). For each, name the exact move to borrow and on which page it lives.
+2. **References.** 8 to 12 sites (Awwwards, Godly, Land-book, Mobbin Sites, Codrops). For each, name the exact move to borrow and on which page it lives. If the user named a reference brand or look, run [brand reference](../ui-ux-craft/references/brand-reference.md) first. Skip it when no brand is named.
 3. **Thread and signature.** Choose the recurring object, the signature graphic layer, the shape language and the signal-color rules. Write them as four sentences.
 4. **System.** Type scale, grid, spacing rhythm, color roles, image treatment, motion tokens. Put them in tokens first.
 5. **Key screens.** Design home, one listing, one detail, menu open, footer, 404 and their mobile versions first. Every other page is composed from these.

@@ -69,7 +69,7 @@ and unconditional on purpose.
 
 ### Website design pack
 
-`ui-ux-craft`, `designer-website` and `creative-scroll-hero` are a matched set: taste and process, then the site-wide system, then the scroll hero. Pair them with `anti-vibe-ui`, whose ban list overlaps the craft skill's "don't look vibe-coded" checks, and with `apple-design` for gesture and spring physics. Each keeps a short `SKILL.md` and holds its code recipes and source lists in `references/`. They link into each other's files, so install the pack together.
+`ui-ux-craft`, `designer-website` and `creative-scroll-hero` are a matched set: taste and process, then the site-wide system, then the scroll hero. When the user names a reference brand or look, the pack fetches that brand's DESIGN.md from [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) and uses it as inspiration, not a clone. Pair them with `anti-vibe-ui`, whose ban list overlaps the craft skill's "don't look vibe-coded" checks, and with `apple-design` for gesture and spring physics. Each keeps a short `SKILL.md` and holds its code recipes and source lists in `references/`. They link into each other's files, so install the pack together.
 
 ### SSOT / parity pack
 

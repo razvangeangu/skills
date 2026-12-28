@@ -37,7 +37,7 @@ Read the project's brand and design files first (BRAND.md, DESIGN.md, tokens, th
 Follow these stages in order. Do not jump to code before the storyboard is agreed.
 
 1. **Brief.** Capture the one sentence, audience, primary CTA, brand constraints (colors, type, motifs, words to avoid), stack (Next.js/React, WordPress block theme, Webflow, plain HTML), deploy limits (bundle size, CDN, can we ship video/3D assets), and deadline.
-2. **References.** Collect 5 to 10 references (Awwwards, Godly, Land-book, Mobbin Sites, Codrops, Apple). For each, name the specific move to borrow ("pinned subject with copy beats crossfading on the left", not "nice vibe").
+2. **References.** Collect 5 to 10 references (Awwwards, Godly, Land-book, Mobbin Sites, Codrops, Apple). For each, name the specific move to borrow ("pinned subject with copy beats crossfading on the left", not "nice vibe"). If the user named a reference brand or look, follow [brand reference](../ui-ux-craft/references/brand-reference.md) so the hero borrows that look without cloning it.
 3. **Concepts.** Propose 2 or 3 concepts that each express the one sentence through a brand-owned object (a logo shape, a building, a product, a place). For each: the metaphor, the tech tier, effort, risk and fallback.
 4. **Storyboard.** Write the beats as a table: `scroll % | what the scene does | what the copy says | what the CTA does`. Mark pinned beats. Include the reduced-motion and mobile version of every beat. Get sign-off.
 5. **Prototype.** Greybox first: boxes and placeholder frames driven by the real ScrollTrigger timeline. Tune timing and scroll distances before final art. Ship a staging URL.
