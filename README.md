@@ -1,7 +1,7 @@
 # skills
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Skill count](https://img.shields.io/badge/skills-22-blue)
+![Skill count](https://img.shields.io/badge/skills-26-blue)
 [![Lint](https://github.com/razvangeangu/skills/actions/workflows/lint.yml/badge.svg)](https://github.com/razvangeangu/skills/actions/workflows/lint.yml)
 
 A personal, portable library of agent skills — conventions and workflows worth
@@ -44,6 +44,10 @@ and unconditional on purpose.
 
 | Skill | What it's for |
 | --- | --- |
+| [`design-principles`](skills/design-principles) | Durable tradeoffs, defaults and hard invariants used to decide on the owner's behalf |
+| [`project-goals`](skills/project-goals) | Ranked project and subsystem goals, each with a metric, baseline, target and verification bar |
+| [`empirical-research`](skills/empirical-research) | Check a new ask against principles and goals: primary sources, a falsifying test, then adopt, reject or defer |
+| [`skill-eval`](skills/skill-eval) | Gate every skill edit behind a blinded A/B eval and drop clauses with zero lift |
 | [`repo-hygiene`](skills/repo-hygiene) | Definition-of-done checklist: lint/format, git hooks, documenting suppressions |
 | [`copy-style`](skills/copy-style) | No Oxford comma, no em dash, in user-facing copy |
 | [`no-code-comments`](skills/no-code-comments) | Never write explanatory code comments; prefer clear names |
@@ -66,6 +70,16 @@ and unconditional on purpose.
 | [`expo-shadcn-design-system`](skills/expo-shadcn-design-system) | Porting shadcn/ui components to React Native |
 | [`expo-mobile-distribution`](skills/expo-mobile-distribution) | EAS build + Fastlane/eas submit → TestFlight/Play |
 | [`suno`](skills/suno) | Paste-ready Suno Custom Mode pack: lyrics, style ≤1000, exclude, vocal/sliders |
+
+### Decision pack
+
+`design-principles`, `project-goals` and `empirical-research` are a matched
+set: durable rules, ranked goals, then an empirical check of a new ask.
+`skill-eval` gates edits to any skill in this library, including those
+three. Keep each `SKILL.md` short. Templates and source notes live in
+`references/`. Inspired by Lauren Tan ([decision skills](https://x.com/poteto/status/2137630422595231887),
+[mechanical enforcement](https://x.com/poteto/status/2137749795133354178)).
+See [NOTICE](NOTICE) for the pstack MIT notice.
 
 ### Website design pack
 
@@ -121,4 +135,4 @@ Action runs on push and PR.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Third-party notices: [NOTICE](NOTICE).
