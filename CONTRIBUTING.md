@@ -107,5 +107,7 @@ Only what the lint cannot see:
 - [ ] `python3 scripts/lint-skills.py` passes
 - [ ] No leftover client/project-specific names, URLs, or IDs
 - [ ] The skill was tried on a real task and changed what the agent did
+- [ ] A skill edit includes [`skill-eval`](skills/skill-eval) notes in the PR,
+      or says why the change is mechanical and skipped the eval
 - [ ] New harness ports (if any) documented in `ports/README.md`, wired in
       `scripts/install-skill.sh`, and covered by `scripts/verify-ports.sh`
